@@ -1,4 +1,4 @@
-import {WORKOUT_KEY,validateWorkout,unsavedMessage} from './workout.mjs?v=2.8.0';
+import {WORKOUT_KEY,validateWorkout,unsavedMessage} from './workout.mjs?v=2.8.2';
 
 export const WORKOUT_LIBRARY_KEY='gym-swap.workouts.v1';
 export const MAX_WORKOUTS=20;

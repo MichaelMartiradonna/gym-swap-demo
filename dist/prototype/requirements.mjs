@@ -1,4 +1,4 @@
-import {validateRequirement, validateVisitContext, freezeData} from './library-contract.mjs?v=1';
+import {validateRequirement, validateVisitContext, freezeData} from './library-contract.mjs?v=2.8.2';
 
 // A deterministic binder for reported physical units. No loads are prescribed.
 // Unknown reports remain conditional; an explicit conflict is never readiness.

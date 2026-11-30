@@ -1,5 +1,5 @@
-import {cards, cardsFor, cardById, copies, exercises} from './scenario.mjs?v=2.8.0';
-import {content} from './content.mjs?v=2.8.0';
+import {cards, cardsFor, cardById, copies, exercises} from './scenario.mjs?v=2.8.2';
+import {content} from './content.mjs?v=2.8.2';
 
 // Display summaries share content identities; categories never create swap edges.
 export const discoveryCopy = {

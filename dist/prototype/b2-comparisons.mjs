@@ -1,4 +1,4 @@
-import {b2Review} from './b2-content.mjs?v=2.8.0';
+import {b2Review} from './b2-content.mjs?v=2.8.2';
 
 // Retain the existing H3-a relationship and every word of its approved text.
 // This approval adds only its stable label, first similarity tier and tier provenance.

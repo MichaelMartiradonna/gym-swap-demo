@@ -1,4 +1,4 @@
-import {workoutCatalogue,normalizeWorkoutName,workoutLineParts,matchEntry,validateWorkout} from './workout.mjs?v=2.8.0';
+import {workoutCatalogue,normalizeWorkoutName,workoutLineParts,matchEntry,validateWorkout} from './workout.mjs?v=2.8.2';
 
 // Discovery only: typo/prefix suggestions never participate in automatic import
 // matching, equipment eligibility, prescriptions or substitute selection.

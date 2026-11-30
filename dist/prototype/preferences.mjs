@@ -1,9 +1,12 @@
-import {cardIds} from './scenario.mjs?v=2.8.0';
+import {cardIds} from './scenario.mjs?v=2.8.2';
 
 export const PREFERENCE_KEY = 'gym-swap.exercise-preferences.v1';
+// 'hidden-favorite' is a hidden exercise that was a favorite, so restoring it brings the favorite back (GS-2).
+export const PREFERENCE_VALUES = ['favorite', 'hidden', 'hidden-favorite'];
+export const isHidden = value => value === 'hidden' || value === 'hidden-favorite';
 export function validatePreferences(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
-  return Object.fromEntries(cardIds.filter(id => Object.hasOwn(value,id) && ['favorite', 'hidden'].includes(value[id])).map(id => [id, value[id]]));
+  return Object.fromEntries(cardIds.filter(id => Object.hasOwn(value,id) && PREFERENCE_VALUES.includes(value[id])).map(id => [id, value[id]]));
 }
 export function preferenceStore(getStorage) {
   return {

@@ -1,7 +1,7 @@
-import {noteTypes, emptyNotes, mergeNote, recognizeEquipment, captureEquipment, restoreEquipment, adaptStandard, physicalConflicts} from './equipment-notes.mjs';
-import {equipmentLabels, resolvedRequirements, capabilities, isDumbbellPress} from './scenario.mjs?v=2.8.0';
-import {freshSession} from './state.mjs?v=2.8.0';
-import {equipmentCompletions,insertEquipmentCompletion} from './equipment-suggestions.mjs';
+import {noteTypes, emptyNotes, mergeNote, recognizeEquipment, captureEquipment, restoreEquipment, adaptStandard, physicalConflicts, reportOptions} from './equipment-notes.mjs?v=2.8.2';
+import {equipmentLabels, resolvedRequirements, capabilities, isDumbbellPress} from './scenario.mjs?v=2.8.2';
+import {freshSession} from './state.mjs?v=2.8.2';
+import {equipmentCompletions,insertEquipmentCompletion} from './equipment-suggestions.mjs?v=2.8.2';
 
 const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const select = (attrs, value, options) => `<select ${attrs}>${options.map(([id, label]) => `<option value="${id}" ${id === value ? 'selected' : ''}>${label}</option>`).join('')}</select>`;
@@ -34,10 +34,10 @@ export function mountEquipmentNotes({root, getState, setState, pilot, onChange})
     const blocked = physical.absent || physical.busy || keys.some(key => state.equipment[key].presence === 'absent' || state.equipment[key].access === 'busy');
     if (blocked) return '<p class="help">This candidate has an equipment conflict. Correct the identified report if it changes.</p>';
     const key = keys.find(key => state.equipment[key].presence === 'unknown' || state.equipment[key].access === 'unknown');
-    if (key) return `<label class="equipment-report">For this candidate: ${esc(equipmentLabels[key])}${select(`data-equipment="${key}"`, 'unknown', [['unknown','Not checked'],['available','Complete named setup available now'],['busy','In use'],['absent','Not at this gym']])}</label>`;
+    if (key) return `<label class="equipment-report">For this candidate: ${esc(equipmentLabels[key])}${select(`data-equipment="${key}"`, 'unknown', reportOptions)}</label>`;
     const cap = capabilities[id];
     if (cap && state[cap.key] === 'unknown') return `<label class="equipment-report">${esc(cap.question)}${select(`data-capability="${cap.key}"`, 'unknown', [['unknown','Not checked'],['yes','Yes'],['no','No']])}</label>`;
-    if (isDumbbellPress(id) && state.pressingPair !== 'yes') return `<label class="equipment-report">${esc(equipmentLabels.dumbbells)} for pressing${select('data-equipment="dumbbells" data-purpose="press"', 'unknown', [['unknown','Not checked'],['available','Suitable pressing pair available now'],['busy','In use'],['absent','Not at this gym']])}</label>`;
+    if (isDumbbellPress(id) && state.pressingPair !== 'yes') return `<label class="equipment-report">${esc(equipmentLabels.dumbbells)} for pressing${select('data-equipment="dumbbells" data-purpose="press"', 'unknown', reportOptions)}</label>`;
     return '';
   }
   function refresh() {
@@ -45,7 +45,7 @@ export function mountEquipmentNotes({root, getState, setState, pilot, onChange})
     root.querySelector('[data-note-question]').innerHTML = '';
     const manual = root.querySelector('[data-note-manual]');
     manual.open = manualOpen;
-    if (manualOpen) root.querySelector('[data-note-manual-fields]').innerHTML = Object.entries(getState().equipment).map(([key, fact]) => `<label class="equipment-report">${esc(equipmentLabels[key])}${select(`data-equipment="${key}"`, fact.presence === 'absent' ? 'absent' : fact.access, [['unknown','Not checked'],['available','Complete named setup available now'],['busy','In use'],['absent','Not at this gym']])}</label>`).join('');
+    if (manualOpen) root.querySelector('[data-note-manual-fields]').innerHTML = Object.entries(getState().equipment).map(([key, fact]) => `<label class="equipment-report">${esc(equipmentLabels[key])}${select(`data-equipment="${key}"`, fact.presence === 'absent' ? 'absent' : fact.access, reportOptions)}</label>`).join('');
   }
   input.addEventListener('input', () => {draft = input.value;suggest();});
   for(const type of ['click','keyup','select'])input.addEventListener(type,suggest);

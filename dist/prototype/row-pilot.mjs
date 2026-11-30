@@ -1,8 +1,8 @@
-import {getExercise, getMaintainedComparison, resolveExercise} from './library.mjs?v=1';
-import {contentById} from './content.mjs?v=2.8.0';
-import {validateLibraryRequest, validateVisitContext, validateRequirement, freezeData} from './library-contract.mjs?v=1';
-import {evaluateRequirements} from './requirements.mjs?v=1';
-import {profileClaimIds, sourcesForClaims} from '../../pilot/evidence.mjs';
+import {getExercise, getMaintainedComparison, resolveExercise} from './library.mjs?v=2.8.2';
+import {contentById} from './content.mjs?v=2.8.2';
+import {validateLibraryRequest, validateVisitContext, validateRequirement, freezeData} from './library-contract.mjs?v=2.8.2';
+import {evaluateRequirements} from './requirements.mjs?v=2.8.2';
+import {profileClaimIds, sourcesForClaims} from '../../pilot/evidence.mjs?v=2.8.2';
 
 export const ROW_PILOT_REVISION = 'rows-local-1';
 export const ROW_IDS = Object.freeze(['two_db_bent_over_row', 'incline_db_row', 'bench_single_arm_db_row', 'seated_cable_row', 'seated_band_row', 'chest_supported_row_machine']);

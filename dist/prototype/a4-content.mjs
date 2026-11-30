@@ -1,4 +1,4 @@
-import {a2Content} from './a2-content.mjs?v=2.8.0';
+import {a2Content} from './a2-content.mjs?v=2.8.2';
 
 // Approved A4: one instruction record per exact setup, shared by directed menus.
 export const a4Review = {

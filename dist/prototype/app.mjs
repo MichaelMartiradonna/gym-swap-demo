@@ -1,19 +1,20 @@
-import {BUILD} from './release.mjs?v=2.8.1';
-import {cardsFor, exercises, exerciseById, sourceFor, originalFor, sourceNote, cards, cardById, copies, copyFor, similarityFor, similarityLabels, requirementGroups, requirementKeys, equipmentLabels, capabilities, benchTypes, requirementLabel, isDumbbellPress, allowsExplanation} from './scenario.mjs?v=2.8.0';
-import {contentById, comparisonFor, originalInstructionId} from './content.mjs?v=2.8.0';
-import {freshSession, transition, assess, candidates, requestCards, supportsCard, equipmentConflict} from './state.mjs?v=2.8.0';
-import {preferenceStore} from './preferences.mjs?v=2.8.0';
-import {mountExplanation} from './explanation.mjs?v=2.8.0';
-import {search, submittedEntry, searchScope, searchEntries, categories, categoryById, discoveryCopy, exerciseName} from './discovery.mjs?v=2.8.0';
+import {BUILD} from './release.mjs?v=2.8.2';
+import {cardsFor, exercises, exerciseById, sourceFor, originalFor, sourceNote, cards, cardById, copies, copyFor, similarityFor, similarityLabels, requirementGroups, requirementKeys, equipmentLabels, capabilities, benchTypes, requirementLabel, isDumbbellPress, allowsExplanation} from './scenario.mjs?v=2.8.2';
+import {contentById, comparisonFor, originalInstructionId} from './content.mjs?v=2.8.2';
+import {freshSession, transition, assess, candidates, requestCards, supportsCard, equipmentConflict} from './state.mjs?v=2.8.2';
+import {preferenceStore, isHidden} from './preferences.mjs?v=2.8.2';
+import {mountExplanation} from './explanation.mjs?v=2.8.2';
+import {search, submittedEntry, searchScope, searchEntries, categories, categoryById, discoveryCopy, exerciseName} from './discovery.mjs?v=2.8.2';
 
-import {detailSections} from './card-details.mjs?v=2.8.0';
-import {mountEquipmentNotes} from './equipment-notes-ui.mjs';
-import {mountWorkout} from './workout-ui.mjs?v=2.8.0';
+import {detailSections} from './card-details.mjs?v=2.8.2';
+import {mountEquipmentNotes} from './equipment-notes-ui.mjs?v=2.8.2';
+import {reportOptions} from './equipment-notes.mjs?v=2.8.2';
+import {mountWorkout} from './workout-ui.mjs?v=2.8.2';
 
 // The preview server alone supplies this marker and module. The normal app
 // keeps its existing behavior and production explanation allowlist.
 const localPilot = document.documentElement.dataset.libraryPilot === 'rows' ? await import('/library-pilot.mjs') : null;
-let pilotView = null, equipmentNotes = null, selectionUndo = null;
+let pilotView = null, equipmentNotes = null, selectionUndo = null, undoOffered = false;
 
 const $=id=>document.getElementById(id);
 const escape=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -43,7 +44,7 @@ function openLegacyAlternatives(entry){
   render();focus('workout-heading',true);
 }
 const name=id=>state.mode==='discover'?exerciseName(id):copies[id]?.name ?? '';
-const selectableCards=()=>requestCards(state).filter(card=>state.preferences[card.id]!=='hidden'&&!state.skipped.includes(card.id));
+const selectableCards=()=>requestCards(state).filter(card=>!isHidden(state.preferences[card.id])&&!state.skipped.includes(card.id));
 const knownIssue=a=>['busy','absent','different_bench','setup_needed','different_pair','count_conflict'].includes(a.kind);
 const comparisonBase=()=>state.mode==='replace'?state.exerciseId:state.discovery?.kind==='related'?state.discovery.id:null;
 function matchBadge(id) {
@@ -56,7 +57,7 @@ function statusLabel(a) {
 function reportValue(key) {const item=state.equipment[key];return item.presence==='absent'?'absent':item.access;}
 function reportControl(key,id,prefix='card') {
   const pressing=isDumbbellPress(id), value=key==='dumbbells'&&pressing&&state.pressingPair!=='yes'&&reportValue(key)==='available'?'unknown':reportValue(key);
-  return `<label class="equipment-report" for="${prefix}-${key}"><span>${escape(requirementLabel(id,key))}</span><select id="${prefix}-${key}" data-equipment="${key}" data-purpose="${pressing?'press':'row'}">${[['unknown','Not sure'],['available','Available now'],['busy','This setup is in use'],['absent','Not at this gym']].map(([v,label])=>`<option value="${v}" ${v===value?'selected':''}>${label}</option>`).join('')}</select></label>`;
+  return `<label class="equipment-report" for="${prefix}-${key}"><span>${escape(requirementLabel(id,key))}</span><select id="${prefix}-${key}" data-equipment="${key}" data-purpose="${pressing?'press':'row'}">${reportOptions.map(([v,label])=>`<option value="${v}" ${v===value?'selected':''}>${label}</option>`).join('')}</select></label>`;
 }
 function capabilityControl(id) {
   if(!capabilities[id])return '';
@@ -65,11 +66,11 @@ function capabilityControl(id) {
   const label=state[cap.key]==='yes'?cap.yes:cap.no;
   if(inferred)return `<p class="help">${escape(label)}.</p>`;
   const question=cap.key==='benchIncline'&&state.benchType==='fixed_incline'?'Is the fixed backrest at roughly a 30–45° incline?':cap.question;
-  const control=`<fieldset class="incline-control"><legend>${escape(question)}</legend><div class="incline-choices">${[['yes','Yes'],['no','No'],['unknown','Not sure']].map(([value,label])=>`<label><input type="radio" name="${cap.key}" data-capability="${cap.key}" value="${value}" ${state[cap.key]===value?'checked':''}><span>${label}</span></label>`).join('')}</div></fieldset>`;
+  const control=`<fieldset class="incline-control"><legend>${escape(question)}</legend><div class="incline-choices">${[['yes','Yes'],['no','No'],['unknown','Not sure']].map(([value,label])=>`<label for="${cap.key}-${value}"><input type="radio" id="${cap.key}-${value}" name="${cap.key}" data-capability="${cap.key}" value="${value}" ${state[cap.key]===value?'checked':''}><span>${label}</span></label>`).join('')}</div></fieldset>`;
   return known?`<details class="confirmed-capability"><summary>${escape(cap.label)}: ${escape(label)} · Change</summary>${control}</details>`:control;
 }
 function benchControl(id) {
-  return `<fieldset class="bench-type-control"><legend>Which bench?</legend><div class="incline-choices bench-types">${benchTypes.map(([value,label])=>`<label><input type="radio" name="bench-type" data-bench-type value="${value}" ${state.benchType===value?'checked':''}><span>${label}</span></label>`).join('')}</div></fieldset>${capabilityControl(id)}<button class="text-button" type="button" data-action="different-setup" data-key="bench">Check a different bench</button>`;
+  return `<fieldset class="bench-type-control"><legend>Which bench?</legend><div class="incline-choices bench-types">${benchTypes.map(([value,label])=>`<label for="bench-type-${value}"><input type="radio" id="bench-type-${value}" name="bench-type" data-bench-type value="${value}" ${state.benchType===value?'checked':''}><span>${label}</span></label>`).join('')}</div></fieldset>${capabilityControl(id)}<button class="text-button" type="button" data-action="different-setup" data-key="bench">Check a different bench</button>`;
 }
 function equipmentEditor(id) {
   const cap=capabilities[id];
@@ -89,7 +90,7 @@ function renderFilter() {
   $('filter-panel').innerHTML=`<div class="section-top"><h2 id="filter-heading" tabindex="-1">Equipment for this visit</h2><button class="text-button" type="button" data-action="close-filter">Done</button></div>${offered.some(card=>card.id==='goblet_squat')?'<p class="help">Goblet squat needs one suitable dumbbell OR kettlebell, not both.</p>':''}<div class="equipment-fields">${keys.map(key=>reportControl(key,offered.find(card=>requirementKeys(card.id).includes(key)).id,'filter')).join('')}</div><p class="help">Unknown equipment stays unknown. Turn the filter on to prioritize confirmed setups and leave out known equipment conflicts.</p>`;
 }
 function recovery() {
-  const hidden=requestCards(state).filter(card=>state.preferences[card.id]==='hidden').length;
+  const hidden=requestCards(state).filter(card=>isHidden(state.preferences[card.id])).length;
   return hidden||state.skipped.length?`<div class="recovery-controls"><button class="text-button" type="button" data-action="preferences">${hidden} hidden · ${state.skipped.length} skipped — review options</button></div>`:'';
 }
 function optionCard(card) {
@@ -107,10 +108,10 @@ function renderPreferences() {
   $('preferences-panel').hidden=!preferencesOpen;
   if(preferencesOpen) {
     const rows=(ids,action,label)=>ids.length?`<ul class="preference-list">${ids.map(id=>`<li><span>${escape(exerciseName(id))}</span><button class="text-button" type="button" data-action="${action}" data-id="${id}">${label}<span class="sr-only"> ${escape(exerciseName(id))}</span></button></li>`).join('')}</ul>`:'<p class="help">None yet.</p>';
-    $('preferences-panel').innerHTML=`<div class="section-top"><h2 id="preferences-heading" tabindex="-1">Exercise preferences</h2><button class="text-button" type="button" data-action="close-preferences">Close preferences</button></div><p class="help">Saved in this browser, including on a shared device. Not synced to other devices.</p><h3>Favorites</h3>${rows(cards.filter(c=>state.preferences[c.id]==='favorite').map(c=>c.id),'normal','Remove favorite')}<h3>Hidden exercises</h3>${rows(cards.filter(c=>state.preferences[c.id]==='hidden').map(c=>c.id),'normal','Restore')}<h3>Skipped for this request</h3>${rows(state.skipped,'restore-skip','Restore')}${storageMessage?'<button class="button secondary" type="button" data-action="retry-save">Retry saving preferences</button>':''}`;
+    $('preferences-panel').innerHTML=`<div class="section-top"><h2 id="preferences-heading" tabindex="-1">Exercise preferences</h2><button class="text-button" type="button" data-action="close-preferences">Close preferences</button></div><p class="help">Saved in this browser, including on a shared device. Not synced to other devices.</p><h3>Favorites</h3>${rows(cards.filter(c=>state.preferences[c.id]==='favorite').map(c=>c.id),'normal','Remove favorite')}<h3>Hidden exercises</h3>${rows(cards.filter(c=>isHidden(state.preferences[c.id])).map(c=>c.id),'unhide','Restore')}<h3>Skipped for this request</h3>${rows(state.skipped,'restore-skip','Restore')}${storageMessage?'<button class="button secondary" type="button" data-action="retry-save">Retry saving preferences</button>':''}`;
   }
   $('preference-feedback').hidden=!notice&&!storageMessage;
-  $('preference-feedback').innerHTML=`${notice?`<p>${escape(notice)} ${state.undo?'<button class="text-button" type="button" data-action="undo">Undo</button>':''}</p>`:''}${storageMessage?`<p>${escape(storageMessage)}</p>`:''}`;
+  $('preference-feedback').innerHTML=`${notice?`<p>${escape(notice)} ${undoOffered&&state.undo?'<button class="text-button" type="button" data-action="undo">Undo</button>':''}</p>`:''}${storageMessage?`<p>${escape(storageMessage)}</p>`:''}`;
 }
 function sourceDetails(id) {
   const record=contentById(id), edge=state.mode==='replace'?comparisonFor(id,state.exerciseId):null;
@@ -127,8 +128,13 @@ function render() {
   $('search-section').hidden=state.requested||workout.active;
   $('results-workspace').hidden=!state.requested;
   document.querySelectorAll('[data-intent]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.intent===(workout.active?'workout':searchIntent))));
+  // The page h1 always names the active mode, in every view (GS-4).
+  $('search-heading').textContent=workout.active?'Use a workout':searchIntent==='replace'?'Replace an exercise':'Explore exercises';
   workout.refreshVisit();equipmentNotes?.refresh();
   $('change-search').textContent=workout.showingCards?'Back to workout entry':discovery?'Change search':'Change exercise';
+  // From a workout, the workout's own "Back to workout entry" is the one back control (GS-7).
+  $('change-search').hidden=workout.showingCards;
+  const continueButton=workout.showingCards?'':`<button class="button secondary continue-button" type="button" data-action="next">${reviewDay1?'Back to Day 1 review':discovery?'Explore another exercise':'Swap another exercise'}</button>`;
   document.querySelector('.skip-link').href=workout.active?'#workout-heading':state.requested?'#result-heading':'#search-section';
   $('build-label').textContent=`Build ${BUILD}`;
   renderPreferences();renderFilter();
@@ -140,15 +146,14 @@ function render() {
     const heading=discovery?(state.discovery?.kind==='related'?`Similar to ${exerciseName(state.discovery.id)}`:categoryById(state.discovery?.id)?.label??'Explore exercises'):`Swaps for ${original.label}`;
     const collectionNote=state.discovery?.id==='movement_practice'?'<p class="collection-note">Pattern practice, trunk control, and flexibility. Explore each purpose below.</p>':state.discovery?.id==='hinge'?'<p class="collection-note">Loaded exercise and unloaded practice have different purposes.</p>':'';
     const back=discovery&&state.discovery?.kind==='related'?`<button class="text-button original-link" type="button" data-action="back-to-exercise" data-id="${state.discovery.id}">Back to ${escape(exerciseName(state.discovery.id))}</button>`:'';
-    $('result').innerHTML=selected+collectionNote+back+optionList(heading,true)+`<button class="button secondary continue-button" type="button" data-action="next">${reviewDay1?'Back to Day 1 review':'Explore another exercise'}</button>`;
+    $('result').innerHTML=selected+collectionNote+back+optionList(heading,true)+continueButton;
     return;
   }
   const a=assess(state,id), favorite=state.preferences[id]==='favorite', info=discoveryCopy[id], record=contentById(id);
   const issue=a.kind==='busy'?'This setup is in use. You can check another setup or keep exploring.':a.kind==='absent'?'Equipment is marked not at this gym. Correct the report only if it has changed.':['different_bench','setup_needed','different_pair','count_conflict'].includes(a.kind)?statusLabel(a)+'. Check another suitable setup to use this exercise.':'';
   const comparison=discovery?`<dl class="quick-comparison discovery-comparison"><div><dt>Main focus</dt><dd>${escape(info.focus)}</dd></div><div><dt>What to expect</dt><dd>${escape(info.expect)}</dd></div></dl>`:`<dl class="quick-comparison"><div class="keeps"><dt>Keeps</dt><dd>${escape(copy.keeps)}</dd></div><div class="changes"><dt>Changes</dt><dd>${escape(copy.changes)}</dd></div></dl>${copy.load||copy.check?`<p class="load-note"><strong>Check${copy.limited?' · Limited alternative':''}</strong> ${[...new Set([copy.load,copy.check].filter(Boolean))].map(escape).join(' ')}</p>`:''}`;
-  $('result').innerHTML=`${selected}<article class="swap-card"><div class="result-navigation"><span class="eyebrow">${discovery?(state.discovery?.kind==='related'?`Exploring · Similar to ${escape(exerciseName(state.discovery.id))}`:'Explore exercise'):`${reviewDay1?'Day 1 review · ':''}Replacing ${escape(original.label)}`}</span></div><h2 id="result-heading" tabindex="-1">${escape(name(id))}</h2>${discovery?'':matchBadge(id)}${copy.image?`<figure class="exercise-visual"><img src="${copy.image}" alt="${escape(copy.imageAlt)}" width="1536" height="1024" decoding="async"></figure>`:''}${comparison}<p class="essential-cue"><strong>Setup</strong> ${escape(record?.setup??card.setup??card.cues?.[0]??'')}</p>${record?.context?`<p class="help">${escape(record.context)}</p>`:''}<p class="card-citation">Card: ${escape(id)} · Gym Swap reviewed instructions${record?.references?.[0]?` · <a href="${escape(record.references[0].url)}" target="_blank" rel="noopener noreferrer">${escape(record.references[0].label)}</a>`:` · ${escape(sourceFor(originalFor(id)?.id)?.title??'Reviewed exercise notes by Michael Martiradonna')}`}</p>${discovery&&cardsFor(id).length?`<button class="button secondary similar-action" type="button" data-action="similar" data-id="${id}">See similar exercises</button>`:''}${record&&!discovery?`<p class="essential-cue"><strong>Focus cue</strong> ${escape(record.cue)}</p>`:''}${!discovery||state.equipmentFilter?`<div class="equipment-summary"><p><strong>Needs</strong> ${escape(info.needs)}</p><div class="section-top"><span class="status-label ${a.kind==='ready'?'ready':knownIssue(a)?'check':'neutral'}">${escape(statusLabel(a))}</span></div></div>`:''}${equipmentNotes?.questionMarkup()??''}${issue?`<p class="issue-note">${escape(issue)}</p>`:''}<div class="card-actions">${state.selectedId!==id||workout.showingCards?`<button class="button primary" type="button" data-action="choose" data-id="${id}">${discovery?'Use this exercise':'Use this swap'}</button>`:'<p class="chosen-note">Exercise selected</p>'}${requestCards(state).length>1?`<button class="button secondary" type="button" data-action="alternatives" aria-expanded="${alternativesOpen}">${discovery?'See other exercises':'See other swaps'}</button>`:''}</div><div class="preference-actions"><button class="text-button favorite-button" id="favorite-button" type="button" data-action="favorite" data-id="${id}" aria-pressed="${favorite}"><span aria-hidden="true">${favorite?'★':'☆'}</span> ${favorite?'Remove favorite':'Favorite'}</button><details class="more-options" id="more-options"><summary>More options</summary><button class="text-button" type="button" data-action="skip" data-id="${id}">Skip for now <small>For this request</small></button><button class="text-button" type="button" data-action="hide" data-id="${id}">Hide this exercise <small>Don’t suggest again in this browser</small></button></details></div>${!discovery&&cardById(originalInstructionId(original?.id))?`<button class="text-button original-link" type="button" data-action="view-original">View original exercise: ${escape(original.label)}</button>`:discovery&&state.discovery?.kind==='related'?`<button class="text-button original-link" type="button" data-action="back-to-exercise" data-id="${state.discovery.id}">Back to ${escape(exerciseName(state.discovery.id))}</button>`:''}${writtenDetails(id,original?.id)}${equipmentEditor(id)}${sourceDetails(id)}</article>${alternativesOpen?optionList(discovery?(state.discovery?.kind==='related'?`Similar to ${exerciseName(state.discovery.id)}`:'Other exercises'):'Other swaps'):recovery()}<button class="button secondary continue-button" type="button" data-action="next">${reviewDay1?'Back to Day 1 review':discovery?'Explore another exercise':'Swap another exercise'}</button>`;
+  $('result').innerHTML=`${selected}<article class="swap-card"><div class="result-navigation"><span class="eyebrow">${discovery?(state.discovery?.kind==='related'?`Exploring · Similar to ${escape(exerciseName(state.discovery.id))}`:'Explore exercise'):`${reviewDay1?'Day 1 review · ':''}Replacing ${escape(original.label)}`}</span></div><h2 id="result-heading" tabindex="-1">${escape(name(id))}</h2>${discovery?'':matchBadge(id)}${copy.image?`<figure class="exercise-visual"><img src="${copy.image}" alt="${escape(copy.imageAlt)}" width="1536" height="1024" decoding="async"></figure>`:''}${comparison}<p class="essential-cue"><strong>Setup</strong> ${escape(record?.setup??card.setup??card.cues?.[0]??'')}</p>${record?.context?`<p class="help">${escape(record.context)}</p>`:''}<p class="card-citation">Card: ${escape(id)} · Gym Swap reviewed instructions${record?.references?.[0]?` · <a href="${escape(record.references[0].url)}" target="_blank" rel="noopener noreferrer">${escape(record.references[0].label)}</a>`:` · ${escape(sourceFor(originalFor(id)?.id)?.title??'Reviewed exercise notes by Michael Martiradonna')}`}</p>${discovery&&cardsFor(id).length?`<button class="button secondary similar-action" type="button" data-action="similar" data-id="${id}">See similar exercises</button>`:''}${record&&!discovery?`<p class="essential-cue"><strong>Focus cue</strong> ${escape(record.cue)}</p>`:''}${!discovery||state.equipmentFilter?`<div class="equipment-summary"><p><strong>Needs</strong> ${escape(info.needs)}</p><div class="section-top"><span class="status-label ${a.kind==='ready'?'ready':knownIssue(a)?'check':'neutral'}">${escape(statusLabel(a))}</span></div></div>`:''}${equipmentNotes?.questionMarkup()??''}${issue?`<p class="issue-note" id="issue-note">${escape(issue)}</p>`:''}<div class="card-actions">${state.selectedId!==id||workout.showingCards?`<button class="button primary" type="button" data-action="choose" data-id="${id}"${knownIssue(a)?' disabled aria-describedby="issue-note"':''}>${discovery?'Use this exercise':'Use this swap'}</button>`:'<p class="chosen-note">Exercise selected</p>'}${requestCards(state).length>1?`<button class="button secondary" type="button" data-action="alternatives" aria-expanded="${alternativesOpen}">${discovery?'See other exercises':'See other swaps'}</button>`:''}</div><div class="preference-actions"><button class="text-button favorite-button" id="favorite-button" type="button" data-action="favorite" data-id="${id}" aria-pressed="${favorite}"><span aria-hidden="true">${favorite?'★':'☆'}</span> ${favorite?'Remove favorite':'Favorite'}</button><details class="more-options" id="more-options"><summary>More options</summary><button class="text-button" type="button" data-action="skip" data-id="${id}">Skip for now <small>For this request</small></button><button class="text-button" type="button" data-action="hide" data-id="${id}">Hide this exercise <small>Don’t suggest again in this browser</small></button></details></div>${!discovery&&cardById(originalInstructionId(original?.id))?`<button class="text-button original-link" type="button" data-action="view-original">View original exercise: ${escape(original.label)}</button>`:discovery&&state.discovery?.kind==='related'?`<button class="text-button original-link" type="button" data-action="back-to-exercise" data-id="${state.discovery.id}">Back to ${escape(exerciseName(state.discovery.id))}</button>`:''}${writtenDetails(id,original?.id)}${equipmentEditor(id)}${sourceDetails(id)}</article>${alternativesOpen?optionList(discovery?(state.discovery?.kind==='related'?`Similar to ${exerciseName(state.discovery.id)}`:'Other exercises'):'Other swaps'):recovery()}${continueButton}`;
   if(workout.alsoInWorkout(id))$('result-heading').insertAdjacentHTML('afterend',`<p class="help">${escape(workout.alsoInWorkout(id))}</p>`);
-  if(workout.showingCards){const back=$('result').querySelector('.continue-button');if(back)back.textContent='Back to workout entry';}
   for(const detailId of details)if($(detailId)&&!['more-options','equipment-detail'].includes(detailId))$(detailId).open=true;
 }
 function focus(id,scroll=false) {
@@ -156,7 +161,8 @@ function focus(id,scroll=false) {
   if(scroll)target.scrollIntoView({block:'start',behavior:'instant'});
 }
 function update(action,message='') {
-  const before=JSON.stringify(state.preferences);state=transition(state,action);
+  // Offer Undo only for the action just taken, never for an older one (GS-5).
+  const before=JSON.stringify(state.preferences),priorUndo=state.undo;state=transition(state,action);undoOffered=!!state.undo&&state.undo!==priorUndo;
   if(JSON.stringify(state.preferences)!==before)storageMessage=store.save(state.preferences).message;
   notice=message;render();$('announcer').textContent=message;
 }
@@ -184,7 +190,12 @@ $('exercise-search').addEventListener('input',()=>{activeIndex=-1;renderSearch()
 $('exercise-search').addEventListener('keydown',event=>{
   if(event.key==='ArrowDown'||event.key==='ArrowUp'){
     if(!matches.length)return;event.preventDefault();activeIndex=event.key==='ArrowDown'?(activeIndex+1)%matches.length:(activeIndex<0?matches.length-1:(activeIndex-1+matches.length)%matches.length);renderSearch();$(`suggestion-${activeIndex}`)?.scrollIntoView({block:'nearest'});
-  } else if(event.key==='Escape'){event.preventDefault();activeIndex=-1;$('search-suggestions').hidden=true;$('exercise-search').setAttribute('aria-expanded','false');$('exercise-search').removeAttribute('aria-activedescendant');}
+  } else if(event.key==='Escape'){
+    event.preventDefault();
+    // First Escape closes the suggestions; Escape with them closed clears the search (GS-7).
+    if($('search-suggestions').hidden){$('exercise-search').value='';activeIndex=-1;renderSearch();return;}
+    activeIndex=-1;$('search-suggestions').hidden=true;$('exercise-search').setAttribute('aria-expanded','false');$('exercise-search').removeAttribute('aria-activedescendant');
+  }
 });
 $('search-form').addEventListener('submit',event=>{event.preventDefault();const entry=submittedEntry($('exercise-search').value,matches[activeIndex]?.key,searchIntent);if(entry)choose(entry);else renderSearch(true);});
 $('search-suggestions').addEventListener('click',event=>{const key=event.target.closest('[data-search-key]')?.dataset.searchKey;const entry=matches.find(item=>item.key===key);if(entry)choose(entry);});
@@ -220,7 +231,8 @@ document.body.addEventListener('click',event=>{
   else if(action==='close-filter'){filterOpen=false;renderFilter();focus('filter-toggle');}
   else if(action==='alternatives'){alternativesOpen=true;render();focus('alternatives-heading',true);}
   else if(action==='more-options'){allOptionsOpen=true;render();focus(alternativesOpen?'alternatives-heading':'result-heading');}
-  else if(action==='view-original'){choose({kind:'card',id:originalInstructionId(state.exerciseId)},reviewDay1);}
+  // The original opens in Browse, so the mode buttons switch to Browse too (GS-3).
+  else if(action==='view-original'){const day1=reviewDay1,originalId=originalInstructionId(state.exerciseId);setIntent('browse');choose({kind:'card',id:originalId},day1);}
   else if(action==='similar'){choose({kind:'related',id});}
   else if(action==='back-to-exercise'){choose({kind:'card',id});}
   else if(action==='close-alternatives'){alternativesOpen=false;render();focus('result-heading');}
@@ -232,11 +244,11 @@ document.body.addEventListener('click',event=>{
   else if(action==='next'){const wasReview=reviewDay1;clearPanels();update({type:'next'},'Equipment kept for this visit.');if(wasReview){$('day1-review').open=true;focus('day1-review-heading',true);}else focus('exercise-search',true);}
   else if(action==='favorite'){const value=state.preferences[id]==='favorite'?'normal':'favorite';update({type:'preference',id,value},value==='favorite'?'Added to favorites.':'Removed from favorites.');focus('favorite-button');}
   else if(action==='skip'||action==='hide'){const selected=state.selectedId===id;alternativesOpen=true;equipmentOpen=false;update(action==='skip'?{type:'skip',id}:{type:'preference',id,value:'hidden'},`${exerciseName(id)} ${action==='skip'?'skipped for this request.':'hidden in this browser.'}${selected?(workout.showingCards?' Saved workout choice kept.':' Selection cleared.'):''}`);focus('result-heading',true);}
-  else if(action==='normal'||action==='restore-skip'){update(action==='normal'?{type:'preference',id,value:'normal'}:{type:'restore_skip',id},'Preference updated. Equipment checks stay separate.');focus('preferences-heading');}
+  else if(action==='normal'||action==='unhide'||action==='restore-skip'){update(action==='restore-skip'?{type:'restore_skip',id}:{type:'preference',id,value:action},'Preference updated. Equipment checks stay separate.');focus('preferences-heading');}
   else if(action==='undo'){update({type:'undo'},'Last change undone.');focus(preferencesOpen?'preferences-heading':state.requested?'result-heading':'exercise-search');}
 });
 const startingIds=['goblet_squat','dumbbell_rdl','barbell_split_squat','single_leg_floor_bridge','bodyweight_rfess'];
-const startButton=(exercise,attr='data-start')=>`<button class="start-option" type="button" ${attr}="${exercise.id}">${escape(exercise.label)} <span>${attr==='data-review'||searchIntent==='replace'?`${exercise.options.length} alternatives`:'Explore'}</span></button>`;
+const startButton=(exercise,attr='data-start')=>`<button class="start-option" type="button" ${attr}="${exercise.id}">${escape(exercise.label)} <span>${attr==='data-review'||searchIntent==='replace'?`${exercise.options.length} ${exercise.options.length===1?'alternative':'alternatives'}`:'Explore'}</span></button>`;
 function setIntent(intent){
   searchIntent=intent;
   document.querySelectorAll('[data-intent]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.intent===intent)));

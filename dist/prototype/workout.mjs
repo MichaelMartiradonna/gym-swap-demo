@@ -1,7 +1,7 @@
-import {normalize} from './discovery.mjs?v=2.8.0';
-import {cardsFor} from './scenario.mjs?v=2.8.0';
-import {comparisonOriginalId} from './content.mjs?v=2.8.0';
-import {legacyWorkoutCatalogue} from './library.mjs?v=1';
+import {normalize} from './discovery.mjs?v=2.8.2';
+import {cardsFor} from './scenario.mjs?v=2.8.2';
+import {comparisonOriginalId} from './content.mjs?v=2.8.2';
+import {legacyWorkoutCatalogue} from './library.mjs?v=2.8.2';
 
 export const WORKOUT_KEY = 'gym-swap.active-workout.v1';
 export const MAX_TEXT = 24000;
@@ -51,6 +51,8 @@ export function makeEntry(label='',notes='',sourceText=label) {
 }
 const prescription=/\b(?:\d+(?:\.\d+)?\s*(?:[x×]\s*\d|sets?\b|reps?\b|kg\b|lbs?\b|seconds?\b|secs?\b|minutes?\b|mins?\b|%))|\b(?:sets?|reps?|load|tempo|rest)\s*[:=]/i;
 const continuation=/^(?:\d|sets?\b|reps?\b|load\b|tempo\b|rest\b|each\b|per\b|hold\b|pause\b|lower\b|notes?\b|use\b|keep\b|[([])/i;
+// A numbered list item that starts with a word ("3. Burpees 3x15") is its own entry, never notes (GS-1).
+const numberedItem=/^\d+[.)]\s+\p{L}/u;
 export function workoutLineParts(line) {
   const cleaned=line.trim().replace(/^(?:[-*•]\s+|\d+[.)]\s+)/,'');
   if(workoutCatalogue.some(x=>x.aliases.some(a=>normalizeWorkoutName(a)===normalizeWorkoutName(cleaned))))return {label:cleaned,notes:''};
@@ -74,7 +76,7 @@ export function parseWorkout(text,title='') {
       if(entries.length)warnings.push('More than one workout heading may be present. Keep only the workout you want; check the original text.');
       continue;
     }
-    if(prior&&!candidates.length&&continuation.test(line.trim())) {
+    if(prior&&!candidates.length&&!numberedItem.test(line.trim())&&continuation.test(line.trim())) {
       prior.notes+=(prior.notes?'\n':'')+line.trim();prior.sourceText+='\n'+line;
       Object.assign(prior,proposeMatch(prior.label,prior.notes));
     } else {

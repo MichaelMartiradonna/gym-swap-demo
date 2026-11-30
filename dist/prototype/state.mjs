@@ -1,7 +1,7 @@
-import {cardIds, cardsFor, exerciseIds, resolvedRequirements, equipmentLabels, capabilities, isDumbbellPress, benchTypes, similarityRank} from './scenario.mjs?v=2.8.0';
-import {validatePreferences} from './preferences.mjs?v=2.8.0';
-import {discoveryCards} from './discovery.mjs?v=2.8.0';
-import {physicalConflicts} from './equipment-notes.mjs';
+import {cardIds, cardsFor, exerciseIds, resolvedRequirements, equipmentLabels, capabilities, isDumbbellPress, benchTypes, similarityRank} from './scenario.mjs?v=2.8.2';
+import {validatePreferences, isHidden} from './preferences.mjs?v=2.8.2';
+import {discoveryCards} from './discovery.mjs?v=2.8.2';
+import {physicalConflicts} from './equipment-notes.mjs?v=2.8.2';
 
 export function freshSession(preferences = {}) {
   return {
@@ -41,7 +41,7 @@ export function assess(state, id = state.viewedId ?? 'incline_db_row') {
 export const equipmentConflict = kind => ['absent', 'busy', 'different_bench', 'setup_needed', 'different_pair', 'count_conflict'].includes(kind);
 export function candidates(state) {
   const rank = kind => state.equipmentFilter && kind !== 'ready' ? 1 : 0;
-  return requestCards(state).filter(card => state.preferences[card.id] !== 'hidden' && !state.skipped.includes(card.id)
+  return requestCards(state).filter(card => !isHidden(state.preferences[card.id]) && !state.skipped.includes(card.id)
       && (!state.equipmentFilter || !equipmentConflict(assess(state, card.id).kind)))
     .map(card => ({...card, assessment: assess(state, card.id)}))
     .sort((a, b) => rank(a.assessment.kind) - rank(b.assessment.kind)
@@ -90,7 +90,7 @@ export function transition(state, action) {
     return {...next, viewedId: next.viewedId ?? candidates(next)[0]?.id ?? null};
   }
   if (action.type === 'view') {
-    if (!supportsCard(state,action.id) || !state.requested || state.preferences[action.id] === 'hidden' || state.skipped.includes(action.id)) return state;
+    if (!supportsCard(state,action.id) || !state.requested || isHidden(state.preferences[action.id]) || state.skipped.includes(action.id)) return state;
     return {...state, viewedId: action.id};
   }
   if (action.type === 'bench_type') {
@@ -149,7 +149,7 @@ export function transition(state, action) {
   }
   if (action.type === 'choose') {
     const id = action.id ?? state.viewedId;
-    if (!state.requested || !supportsCard(state,id) || state.preferences[id] === 'hidden' || state.skipped.includes(id)) return state;
+    if (!state.requested || !supportsCard(state,id) || isHidden(state.preferences[id]) || state.skipped.includes(id)) return state;
     return {...state, selectedId: id};
   }
   if (action.type === 'skip') {
@@ -160,11 +160,15 @@ export function transition(state, action) {
   }
   if (action.type === 'restore_skip') return {...state, skipped: state.skipped.filter(id => id !== action.id), undo: null};
   if (action.type === 'preference') {
-    if (!cardIds.includes(action.id) || !['normal', 'favorite', 'hidden'].includes(action.value)) throw new Error('Invalid preference');
+    if (!cardIds.includes(action.id) || !['normal', 'favorite', 'hidden', 'hidden-favorite', 'unhide'].includes(action.value)) throw new Error('Invalid preference');
     const preferences = {...state.preferences};
     const previous = preferences[action.id] ?? 'normal';
-    if (action.value === 'normal') delete preferences[action.id]; else preferences[action.id] = action.value;
-    const hide = action.value === 'hidden';
+    // Hiding keeps a favorite on record, and unhiding gives it back (GS-2).
+    const value = action.value === 'hidden' && previous === 'favorite' ? 'hidden-favorite'
+      : action.value === 'unhide' ? (previous === 'hidden-favorite' ? 'favorite' : 'normal')
+      : action.value;
+    if (value === 'normal') delete preferences[action.id]; else preferences[action.id] = value;
+    const hide = isHidden(value);
     return {...state, preferences, undo: {type: 'preference', id: action.id, previous},
       viewedId: hide && state.viewedId === action.id ? null : state.viewedId,
       selectedId: hide && state.selectedId === action.id ? null : state.selectedId};

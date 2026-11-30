@@ -1,21 +1,21 @@
-import {b4Equipment} from './b4-content.mjs?v=2.8.0';
-import {b3Equipment} from './b3-content.mjs?v=2.8.0';
-import {b2Equipment} from './b2-content.mjs?v=2.8.0';
-import {b1Equipment} from './b1-content.mjs?v=2.8.0';
-import {a4Equipment} from './a4-content.mjs?v=2.8.0';
-import {a3Equipment} from './a3-content.mjs?v=2.8.0';
-import {a2Equipment} from './a2-content.mjs?v=2.8.0';
-import { DATA } from '../data.mjs';
-import {content, contentById, comparisons, comparisonFor, comparisonOriginalId} from './content.mjs?v=2.8.0';
-import {day1Equipment} from './day1-content.mjs?v=2.8.0';
-import {a1Equipment} from './a1-content.mjs?v=2.8.0';
-import {a1RowEquipment} from './a1-more-rows.mjs?v=2.8.0';
-import {a1PullEquipment} from './a1-pulls.mjs?v=2.8.0';
+import {b4Equipment} from './b4-content.mjs?v=2.8.2';
+import {b3Equipment} from './b3-content.mjs?v=2.8.2';
+import {b2Equipment} from './b2-content.mjs?v=2.8.2';
+import {b1Equipment} from './b1-content.mjs?v=2.8.2';
+import {a4Equipment} from './a4-content.mjs?v=2.8.2';
+import {a3Equipment} from './a3-content.mjs?v=2.8.2';
+import {a2Equipment} from './a2-content.mjs?v=2.8.2';
+import { DATA } from '../data.mjs?v=2.8.2';
+import {content, contentById, comparisons, comparisonFor, comparisonOriginalId} from './content.mjs?v=2.8.2';
+import {day1Equipment} from './day1-content.mjs?v=2.8.2';
+import {a1Equipment} from './a1-content.mjs?v=2.8.2';
+import {a1RowEquipment} from './a1-more-rows.mjs?v=2.8.2';
+import {a1PullEquipment} from './a1-pulls.mjs?v=2.8.2';
 
 // Existing row/press records come from the legacy catalogue. New exercise facts
 // are maintained in the content modules, with explicit comparisons kept separately.
 // Legacy familiarity/ranking rules belong to the archived guide, not this app.
-export {BUILD} from './release.mjs?v=2.8.1';
+export {BUILD} from './release.mjs?v=2.8.2';
 export const original = DATA.exercises.seated_cable_row;
 export const swap = original.options.find(option => option.id === 'incline_db_row');
 export const source = DATA.sources[original.source];

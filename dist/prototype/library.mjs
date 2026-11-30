@@ -1,11 +1,11 @@
 // Read-through adapter: the existing content modules remain the authoring source.
 // Later steps consume this registry; no exercise or family rule is authored here.
-import {DATA} from '../data.mjs';
-import {contentById, comparisons, canonicalContentId, comparisonOriginalId, originalInstructionId} from './content.mjs?v=2.8.0';
-import {BUILD, cards, cardsFor, cardById, exercises, exerciseById, requirements, capabilities, isDumbbellPress, explanationPairs} from './scenario.mjs?v=2.8.0';
-import {searchEntries, normalize, discoveryCopy} from './discovery.mjs?v=2.8.0';
-import {detailSections} from './card-details.mjs?v=2.8.0';
-import {CONTRACT_VERSION, freezeData, validateRequirement} from './library-contract.mjs?v=1';
+import {DATA} from '../data.mjs?v=2.8.2';
+import {contentById, comparisons, canonicalContentId, comparisonOriginalId, originalInstructionId} from './content.mjs?v=2.8.2';
+import {BUILD, cards, cardsFor, cardById, exercises, exerciseById, requirements, capabilities, isDumbbellPress, explanationPairs} from './scenario.mjs?v=2.8.2';
+import {searchEntries, normalize, discoveryCopy} from './discovery.mjs?v=2.8.2';
+import {detailSections} from './card-details.mjs?v=2.8.2';
+import {CONTRACT_VERSION, freezeData, validateRequirement} from './library-contract.mjs?v=2.8.2';
 
 const canonical = id => comparisonOriginalId(canonicalContentId(id));
 const hash = text => { let n = 2166136261; for (const c of text) n = Math.imul(n ^ c.charCodeAt(0), 16777619); return (n >>> 0).toString(16); };

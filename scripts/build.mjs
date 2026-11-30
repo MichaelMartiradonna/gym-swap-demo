@@ -141,8 +141,10 @@ const demoNote=`<p class="about-intro demo-note">This is a public demo of <a hre
 function decorate(html,{scripts=false}={}){
   let next=undecorate(html);
   next=next.replace('<title>','<title>Demo · ').replace('</head>','<link rel="stylesheet" href="/demo.css"></head>').replace('<body>','<body>'+banner);
+  // The demo has no live AI: the app disables its "Ask about this swap" controls up front (GS-7).
+  next=next.replace('<html','<html data-live-ai="off"');
   if(scripts)next=next.replace('  <script type="module" src="/prototype/app.mjs',shimScript+'\n'+seedScript+'\n  <script type="module" src="/prototype/app.mjs');
-  if(!next.includes('demo-banner')||!next.includes('/demo.css')||(scripts&&!next.includes('data-demo="sample-workout"')))throw new Error('Demo wrapper did not apply');
+  if(!next.includes('demo-banner')||!next.includes('/demo.css')||!next.includes('data-live-ai="off"')||(scripts&&!next.includes('data-demo="sample-workout"')))throw new Error('Demo wrapper did not apply');
   return next;
 }
 const home=decorate(await readFile(resolve(output,'index.html'),'utf8'),{scripts:true});
@@ -156,7 +158,9 @@ await writeFile(resolve(output,'about/index.html'),about);
 
 // Banner styling: the Lab stylesheet with its selector renamed.
 const css=(await readFile(resolve(labRoot,'worker/lab.css'),'utf8')).replaceAll('.lab-banner','.demo-banner')
-  +'\n.demo-note{margin-top:4px}\n';
+  +'\n.demo-note{margin-top:4px}\n'
+  // Banner links were 22.5px tall on phones; give each a 44x44px tap area (GS-6).
+  +'.demo-banner nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;box-sizing:border-box}\n';
 await writeFile(resolve(output,'demo.css'),css);
 
 // ---------------------------------------------------------------- static hosting helpers

@@ -1,4 +1,4 @@
-import {b3Review} from './b3-content.mjs?v=2.8.0';
+import {b3Review} from './b3-content.mjs?v=2.8.2';
 
 const originals={
   D3:{id:'two_db_side_deadlift',name:'Two-dumbbell deadlift — beside the legs'},

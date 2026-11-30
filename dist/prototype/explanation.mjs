@@ -29,12 +29,16 @@ export function mountExplanation(root) {
       <div class="question-starters"><button type="button" data-question="What changes about torso support?">Torso support</button><button type="button" data-question="What should I focus on during the row?">Setup cues</button></div>
       <textarea id="swap-question" rows="3" maxlength="600" required placeholder="Ask about the setup or tradeoff"></textarea>
       <button class="button primary ask-submit" type="submit">Ask</button>
-    </form><div class="explanation-answer" role="status" aria-live="polite" aria-atomic="true"></div></details>`;
+    </form><p class="help ask-off" hidden>Live explanations are off here. The written card has the reviewed notes.</p><div class="explanation-answer" role="status" aria-live="polite" aria-atomic="true"></div></details>`;
   const form=root.querySelector('form'),input=root.querySelector('textarea'),answer=root.querySelector('.explanation-answer');
   const controls=[...form.querySelectorAll('button')];
+  // A deployment without live AI marks the page data-live-ai="off": the starters and Ask are disabled up front (GS-7).
+  const liveOff=document.documentElement.dataset.liveAi==='off';
+  const enable=()=>{for(const button of controls)button.disabled=liveOff;input.disabled=liveOff;};
+  root.querySelector('.ask-off').hidden=!liveOff;enable();
   const display=result=>{
     const loading=result.status==='loading';
-    for(const button of controls) button.disabled=loading;
+    for(const button of controls) button.disabled=loading||liveOff;
     answer.setAttribute('aria-busy',String(loading));
     if(loading){answer.textContent='Checking the reviewed notes…';return;}
     const heading=result.status==='answered'?'AI explanation from reviewed notes':'Reviewed notes';
@@ -54,10 +58,10 @@ export function mountExplanation(root) {
     if(!['answered','insufficient','unavailable','limited','invalid'].includes(result.status) || typeof result.answer!=='string') throw new Error('invalid_response');
     return result;
   },display);
-  form.addEventListener('submit',event=>{event.preventDefault();if(!controls.some(x=>x.disabled) && input.value.trim()) controller.ask(input.value.trim());});
+  form.addEventListener('submit',event=>{event.preventDefault();if(!liveOff && !controls.some(x=>x.disabled) && input.value.trim()) controller.ask(input.value.trim());});
   root.querySelector('.question-starters').addEventListener('click',event=>{
     const button=event.target.closest('[data-question]');
-    if(button){input.value=button.dataset.question;input.focus();}
+    if(button&&!liveOff){input.value=button.dataset.question;input.focus();}
   });
   return {
     setContext(key,visible,currentCard){
@@ -70,7 +74,7 @@ export function mountExplanation(root) {
       root.querySelectorAll('[data-question]')[1].dataset.question='What should I focus on during this exercise?';
       if(key!==context){
         context=key;controller.cancel();input.value='';answer.replaceChildren();answer.setAttribute('aria-busy','false');
-        for(const button of controls)button.disabled=false;
+        enable();
         root.querySelector('details').open=false;
       }
     },

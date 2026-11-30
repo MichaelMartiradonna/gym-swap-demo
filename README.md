@@ -20,8 +20,8 @@ Production (owner-private 2.8.1) and the private Gym Swap Lab are unaffected. Th
 
 Source snapshot recorded in `dist/demo-build.json`:
 
-- Lab snapshot id `84beb762a173d64d9d4c8d19174d7c1f2a6b3e7df185c36775b87495b6bf95f7`
-- Reviewed source revision `11e4acedad8ab082c18ab74b54b5253a4d1a6ed62578ac3d21f9db2b15a1e9ff` (label "Workout library", source build 2.8.1, Lab v5 / M4 follow-up)
+- Lab snapshot id `525ee74ea436ba4c10e9cabb46273f689b244af9d51b592bff4f6d6708618b5f`
+- Reviewed source revision `25411ba9d37c205b1376c5613d70db671a88ded4f45427031f912cc4b7f3a8a1` (label "QA fixes", source build 2.8.2: the seven QA bugs GS-1 to GS-7 fixed on the 2.8.1 line)
 - `modelCalls: disabled`
 
 When the Lab checkout is not present (for example in hosting CI), `npm run build` does not rebuild; it verifies the committed `dist/` against the fingerprint in `demo-build.json` and exits successfully.
@@ -29,7 +29,8 @@ When the Lab checkout is not present (for example in hosting CI), `npm run build
 ## QA and test automation
 
 - [Manual QA: test plan, execution log and 7 Jira bug reports](qa/README.md), with a [Zendesk support workflow](qa/zendesk/README.md) that links tickets to those bugs.
-- [Playwright end-to-end smoke suite](e2e/README.md): 6 tests on desktop and phone viewports, run in GitHub Actions.
+- [Playwright end-to-end suite](e2e/README.md): 6 smoke tests plus 7 regression tests, one per QA bug, on desktop and phone viewports (26 checks), run in GitHub Actions.
+- The 7 bugs are fixed in build 2.8.2 ([status](qa/bug-reports.md#status)). Each regression test fails on 2.8.1 and passes on 2.8.2.
 
 ## Build, test, preview
 

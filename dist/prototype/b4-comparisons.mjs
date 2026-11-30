@@ -1,4 +1,4 @@
-import {b4Review} from './b4-content.mjs?v=2.8.0';
+import {b4Review} from './b4-content.mjs?v=2.8.2';
 
 const originals={
   G2:{id:'foot_elevated_bridge',name:'Single-leg foot-elevated bridge'},

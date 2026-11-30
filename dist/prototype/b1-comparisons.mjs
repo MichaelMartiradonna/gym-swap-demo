@@ -1,4 +1,4 @@
-import {b1Review} from './b1-content.mjs?v=2.8.0';
+import {b1Review} from './b1-content.mjs?v=2.8.2';
 
 const originals={
   S1:{id:'high_bar_squat',name:'High-bar back squat'},

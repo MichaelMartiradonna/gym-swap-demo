@@ -1,4 +1,4 @@
-import {a4Content} from './a4-content.mjs?v=2.8.0';
+import {a4Content} from './a4-content.mjs?v=2.8.2';
 
 // Approved B2 variations. Each exact setup owns one reusable instruction record.
 export const b2Review = {

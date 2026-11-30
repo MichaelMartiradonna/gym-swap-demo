@@ -3,3 +3,4 @@
 @media(max-width:600px){.demo-banner{margin:10px;max-width:calc(100% - 20px);padding:12px}}
 
 .demo-note{margin-top:4px}
+.demo-banner nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;box-sizing:border-box}

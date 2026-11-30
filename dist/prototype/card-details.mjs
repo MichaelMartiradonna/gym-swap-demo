@@ -1,5 +1,5 @@
-import {cardById, exerciseById, copies, loadNote, pressLoadNote, isDumbbellPress} from './scenario.mjs?v=2.8.0';
-import {contentById, comparisonFor} from './content.mjs?v=2.8.0';
+import {cardById, exerciseById, copies, loadNote, pressLoadNote, isDumbbellPress} from './scenario.mjs?v=2.8.2';
+import {contentById, comparisonFor} from './content.mjs?v=2.8.2';
 
 // Reorganize reviewed wording, without generating additional instruction.
 // In the six older cards the first cue describes setup; later cues describe execution.

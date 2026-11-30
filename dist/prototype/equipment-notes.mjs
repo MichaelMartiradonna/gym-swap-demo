@@ -1,5 +1,8 @@
 // Visit-only recognition. This module reports facts; it never assigns eligibility.
-import {capabilities} from './scenario.mjs?v=2.8.0';
+import {capabilities} from './scenario.mjs?v=2.8.2';
+
+// One set of status labels for every equipment control, so the same item never reads two ways (GS-5).
+export const reportOptions = [['unknown', 'Not checked'], ['available', 'Available now'], ['busy', 'In use'], ['absent', 'Not at this gym']];
 
 export const noteTypes = {
   dumbbell: {label: 'Dumbbells', pattern: '(?:dumbbells?|dbs?)', keys: ['dumbbells', 'single_dumbbell', 'goblet_dumbbell', 'row_dumbbell_pair', 'renegade_dumbbells', 'side_deadlift_dbs', 'front_deadlift_dbs', 'unequal_deadlift_dbs', 'incline_press_dbs', 'fly_dbs']},

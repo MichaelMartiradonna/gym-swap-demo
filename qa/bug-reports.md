@@ -2,6 +2,20 @@
 
 All 7 defects below were reproduced live on `https://gymswap.seeform.ai` (Build `2.8.1`) on 2026-11-24. Matching Jira Cloud import rows are in [jira-import.csv](jira-import.csv).
 
+## Status
+
+All 7 are fixed in **Build `2.8.2`** (2026-11-30), on the 2.8.1 line, with no new features. Each has a regression test in [e2e/qa-regressions.spec.mjs](../e2e/qa-regressions.spec.mjs) that fails on 2.8.1 and passes on 2.8.2, on desktop and phone. GS-1 and GS-2 also have unit tests in the private source suite.
+
+| Bug | Fix in 2.8.2 |
+|---|---|
+| GS-1 | A numbered line that starts with a word is a new entry, never notes for the previous exercise. |
+| GS-2 | Hiding a favorite keeps it on record; restoring brings the favorite back. |
+| GS-3 | "View original exercise" switches the mode bar to `Browse exercises`. |
+| GS-4 | One page `<h1>` at the top of `<main>`, naming the active mode, in every view. |
+| GS-5 | One shared set of equipment labels; `Use this swap` disabled on a known conflict; Undo offered only for the action just taken. |
+| GS-6 | 44×44 px tap areas for banner and source links; explicit `<label for>` on choice radios. |
+| GS-7 | Singular "1 alternative"; Escape clears the search; AI starters disabled when live AI is off; one back control from a workout; Replace mode ends with "Swap another exercise". |
+
 ---
 
 ## GS-1: Workout importer silently merges unmatched and typo lines into the previous exercise's notes

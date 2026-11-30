@@ -1,4 +1,4 @@
-import {validateWorkout} from './workout.mjs?v=2.8.0';
+import {validateWorkout} from './workout.mjs?v=2.8.2';
 
 export function captureSwap(workout, occurrenceId) {
   const entry = workout.entries.find(entry => entry.id === occurrenceId);

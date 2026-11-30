@@ -1,7 +1,8 @@
 .primary-navigation { margin: 0 0 1.25rem; }
 .workout-resume { max-width: 760px; margin: 0 auto 1rem; padding: 1rem; border: 1px solid #9bbfb1; border-radius: 10px; background: #edf7f1; }
 .workout-workspace { max-width: 760px; margin: 0 auto 1.25rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 10px; background: white; }
-.workout-workspace h1 { margin: .6rem 0 1rem; }
+/* The workout title is an h2 under the page h1 (GS-4); it keeps its former size. */
+.workout-workspace #workout-heading { margin: .6rem 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.035em; font-weight: 720; }
 .workout-workspace label { display: block; font-weight: 650; margin-top: 1rem; }
 .workout-workspace input, .workout-workspace textarea { display: block; width: 100%; min-width: 0; min-height: 48px; font: inherit; color: var(--ink); padding: .7rem; border: 1px solid #98adaf; border-radius: 6px; margin: .35rem 0 .6rem; }
 .workout-workspace textarea { resize: vertical; }

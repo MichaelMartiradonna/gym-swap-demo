@@ -39,8 +39,8 @@ const libraryModule=()=>import(pathToFileURL(resolve(dist,'prototype/workout-lib
 test('demo-build.json records the Lab snapshot fingerprint and the public output fingerprint',async()=>{
   const record=JSON.parse(await read('demo-build.json'));
   if(labPresent){const manifest=await labManifest();assert.equal(record.source.snapshotId,manifest.snapshotId);assert.equal(record.source.sourceRevision,manifest.sourceRevision);}
-  assert.equal(record.source.snapshotId,'84beb762a173d64d9d4c8d19174d7c1f2a6b3e7df185c36775b87495b6bf95f7');
-  assert.equal(record.source.sourceRevision,'11e4acedad8ab082c18ab74b54b5253a4d1a6ed62578ac3d21f9db2b15a1e9ff');
+  assert.equal(record.source.snapshotId,'525ee74ea436ba4c10e9cabb46273f689b244af9d51b592bff4f6d6708618b5f');
+  assert.equal(record.source.sourceRevision,'25411ba9d37c205b1376c5613d70db671a88ded4f45427031f912cc4b7f3a8a1');
   assert.equal(record.modelCalls,'disabled');assert.equal(record.source.labBuild.modelCalls,'disabled');
   assert.ok(record.source.verifiedFiles>=48);
   const files={};
@@ -65,7 +65,7 @@ test('standard and pilot pages are separate entry paths with the demo banner and
   for(const [path,pilot]of[['index.html',false],['pilot/index.html',true]]){
     const html=await read(path);
     assert.ok(html.includes(BANNER),path);assert.match(html,/<title>Demo · Gym Swap/);
-    assert.match(html,/equipment-note-panel/);assert.match(html,/Early beta/);assert.match(html,/Build 2\.8\.1/);
+    assert.match(html,/equipment-note-panel/);assert.match(html,/Early beta/);assert.match(html,/Build 2\.8\.2/);assert.match(html,/<html[^>]* data-live-ai="off"/);
     assert.equal(html.includes('data-library-pilot="rows"'),pilot,path);
     assert.doesNotMatch(html,/Gym Swap Lab|Private testing copy|Live app ↗|lab\.css|lab-banner/);
     assert.match(html,/href="\/demo\.css"/);assert.match(html,/class="demo-banner"/);
@@ -73,7 +73,10 @@ test('standard and pilot pages are separate entry paths with the demo banner and
   }
   const css=await read('demo.css');
   assert.match(css,/\.demo-banner\{/);assert.doesNotMatch(css,/lab-banner/);
-  if(labPresent)assert.equal(css,(await readFile(resolve(labRoot,'worker/lab.css'),'utf8')).replaceAll('.lab-banner','.demo-banner')+'\n.demo-note{margin-top:4px}\n');
+  // GS-6: banner links get a 44x44px tap area.
+  const tapArea='.demo-banner nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;box-sizing:border-box}\n';
+  assert.ok(css.endsWith(tapArea));
+  if(labPresent)assert.equal(css,(await readFile(resolve(labRoot,'worker/lab.css'),'utf8')).replaceAll('.lab-banner','.demo-banner')+'\n.demo-note{margin-top:4px}\n'+tapArea);
 });
 
 test('existing About content and footer survive the demo wrapper, with one public-demo line',async()=>{
@@ -184,7 +187,7 @@ test('the preview server behaves like a static host: pages, modules, redirects, 
       const r=await get(path);assert.equal(r.status,200,path);assert.ok((await r.text()).includes(BANNER),path);
     }
     const about=await get('/about');assert.equal(about.status,301);assert.equal(about.headers.get('location'),'/about/');
-    for(const path of['/prototype/app.mjs?v=2.8.1','/prototype/workout-library.mjs','/library-pilot.mjs','/demo.css','/demo-build.json','/icon.svg','/prototype/assets/chest-supported-row.png']){
+    for(const path of['/prototype/app.mjs?v=2.8.2','/prototype/workout-library.mjs','/library-pilot.mjs','/demo.css','/demo-build.json','/icon.svg','/prototype/assets/chest-supported-row.png']){
       const r=await get(path);assert.equal(r.status,200,path);assert.equal(r.headers.get('cache-control'),'no-cache');
     }
     for(const path of['/prototype','/prototype/','/prototype/index.html']){

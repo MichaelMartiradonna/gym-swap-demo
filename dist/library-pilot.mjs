@@ -1,4 +1,4 @@
-// ../gym-swap-site/dist/data.mjs
+// ../gym-swap-site/dist/data.mjs?v=2.8.2
 var DATA = {
   "equipment": {
     "dumbbells": "A suitable pair of dumbbells",
@@ -1079,7 +1079,7 @@ var DATA = {
   }
 };
 
-// ../gym-swap-site/dist/prototype/day1-content.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/day1-content.mjs?v=2.8.2
 var day1Equipment = {
   "single_dumbbell": "One dumbbell",
   "single_kettlebell": "One kettlebell",
@@ -3307,7 +3307,7 @@ var day1Comparisons = [
   }
 ];
 
-// ../gym-swap-site/dist/prototype/b4-content.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/b4-content.mjs?v=2.8.2
 var b4Review = {
   batch: "b4-approved-2026-10-13",
   basis: "Michael approved the B4 local build, twelve G2/G3 comparisons, the shared bilateral foot-elevated bridge and narrow alias correction. G2 working-foot elevation with shoulders on the floor is confirmed. Stop after B4; no RAG promotion or later groups."
@@ -3340,7 +3340,7 @@ var b4Content = [{
   sourceChecked: "2026-10-13"
 }];
 
-// ../gym-swap-site/dist/prototype/b4-comparisons.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/b4-comparisons.mjs?v=2.8.2
 var originals = {
   G2: { id: "foot_elevated_bridge", name: "Single-leg foot-elevated bridge" },
   G3: { id: "bilateral_foot_elevated_bridge", name: "Bilateral bodyweight foot-elevated glute bridge" }
@@ -3464,7 +3464,7 @@ var b4Comparisons = [
   )
 ];
 
-// ../gym-swap-site/dist/prototype/b3-content.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/b3-content.mjs?v=2.8.2
 var b3Review = {
   batch: "b3-approved-2026-10-13",
   basis: "Michael approved B3 (D3/H4), all seventeen directed comparisons, both disclosed original setups and the low-handle hex-bar RDL variation. Stop after this group; no RAG promotion or later groups."
@@ -3504,7 +3504,7 @@ var b3Content = [{
   sourceChecked: "2026-10-13"
 }];
 
-// ../gym-swap-site/dist/prototype/b3-comparisons.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/b3-comparisons.mjs?v=2.8.2
 var originals2 = {
   D3: { id: "two_db_side_deadlift", name: "Two-dumbbell deadlift \u2014 beside the legs" },
   H4: { id: "hex_bar_rdl", name: "Hex-bar Romanian deadlift \u2014 low handles" }
@@ -3668,7 +3668,7 @@ var b3Comparisons = [
   )
 ];
 
-// ../gym-swap-site/dist/prototype/a2-content.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/a2-content.mjs?v=2.8.2
 var a2Equipment = {
   "deadlift_barbell": "Straight bar, secured plates and equal supporting-plate diameter for the intended pickup height",
   "hex_deadlift_setup": "Hex bar with low handles, secured plates and intended pickup height",
@@ -4542,7 +4542,7 @@ var a2Content = [
   }
 ];
 
-// ../gym-swap-site/dist/prototype/a4-content.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/a4-content.mjs?v=2.8.2
 var a4Review = {
   batch: "a4-approved-2026-10-13",
   basis: "Michael approved all twelve A4 comparisons and the disclosed bodyweight GHD/45-degree and dedicated-machine reverse-hyper setups. Broader machine and unilateral passes remain deferred."
@@ -4654,7 +4654,7 @@ var a4Content = [
   }
 ];
 
-// ../gym-swap-site/dist/prototype/b2-content.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/b2-content.mjs?v=2.8.2
 var b2Review = {
   batch: "b2-approved-2026-10-13",
   basis: "Michael approved B2 (H3/G1), the two disclosed original setups, fifteen menu entries and two variation drafts. H3-a retains its established wording with its first explicit Green tier. Stop after B2; no RAG promotion or later groups."
@@ -4717,7 +4717,7 @@ var b2Content = [
   }
 ].map((record3) => ({ ...record3, family: "hip_extension", review: b2Review, sourceChecked: "2026-10-13" }));
 
-// ../gym-swap-site/dist/prototype/b2-comparisons.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/b2-comparisons.mjs?v=2.8.2
 var applyB2Similarity = (edge) => edge.originalId === "barbell_rdl" && edge.cardId === "dumbbell_rdl" ? { ...edge, reviewLabel: "H3-a", similarity: "close", similarityReview: b2Review } : edge;
 var originals3 = { H3: { id: "barbell_rdl", name: "Barbell Romanian deadlift" }, G1: { id: "floor_bridge", name: "Bodyweight glute bridge" } };
 var comparison3 = (reviewLabel, cardId, similarity, keeps, changes, check) => {
@@ -4855,7 +4855,7 @@ var b2Comparisons = [
   )
 ];
 
-// ../gym-swap-site/dist/prototype/b1-content.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/b1-content.mjs?v=2.8.2
 var b1Review = {
   batch: "b1-approved-2026-10-13",
   basis: "Michael approved S1\u2013S3, all 26 directed comparisons and the disclosed setups, including the four shared instruction drafts. Stop after this squat group; broader machine/unilateral passes remain deferred."
@@ -4959,7 +4959,7 @@ var b1Content = [
   }
 ].map((record3) => ({ ...record3, family: "squat", review: b1Review, sourceChecked: "2026-10-13" }));
 
-// ../gym-swap-site/dist/prototype/b1-comparisons.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/b1-comparisons.mjs?v=2.8.2
 var originals4 = {
   S1: { id: "high_bar_squat", name: "High-bar back squat" },
   S2: { id: "hack_squat", name: "Hack squat \u2014 inclined sled" },
@@ -5198,7 +5198,7 @@ var b1Comparisons = [
   )
 ];
 
-// ../gym-swap-site/dist/prototype/a4-comparisons.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/a4-comparisons.mjs?v=2.8.2
 var originals5 = {
   H1: { id: "reverse_hyper", name: "Reverse hyper \u2014 machine" },
   H2: { id: "bodyweight_horizontal_hip_extension", name: "GHD hip extension \u2014 bodyweight" }
@@ -5323,7 +5323,7 @@ var a4Comparisons = [
   )
 ];
 
-// ../gym-swap-site/dist/prototype/a3-content.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/a3-content.mjs?v=2.8.2
 var a3Equipment = {
   "barbell_bench_station": "Bar/plates, flat bench and rack with suitable unrack/rerack and spotter/safety arrangement",
   "barbell_floor_station": "Bar/plates and floor-reachable rack with suitable supports and entry/exit arrangement",
@@ -5734,7 +5734,7 @@ var a3Content = [
   }
 ];
 
-// ../gym-swap-site/dist/prototype/a3-comparisons.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/a3-comparisons.mjs?v=2.8.2
 var a3Comparisons = [
   {
     "group": 1,
@@ -6476,7 +6476,7 @@ var a3Comparisons = [
   }
 ];
 
-// ../gym-swap-site/dist/prototype/a2-comparisons.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/a2-comparisons.mjs?v=2.8.2
 var a2Comparisons = [
   {
     "group": 1,
@@ -7500,7 +7500,7 @@ var a2Comparisons = [
   }
 ];
 
-// ../gym-swap-site/dist/prototype/a1-content.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/a1-content.mjs?v=2.8.2
 var review = {
   batch: "a1-rows-group1-2026-10-13",
   basis: "Michael approved the complete A1 review, full-range pin resets, standing Kroc rows with limited body movement, and opposite-bell support for gorilla rows. Comparisons are reviewed coaching synthesis, not source-author substitution prescriptions."
@@ -7839,15 +7839,1096 @@ var a1Comparisons = [
   }
 ].map((edge) => ({ ...edge, review }));
 
-// ../gym-swap-site/dist/prototype/a1-more-rows.mjs?v=2.8.0
+// ../gym-swap-site/dist/data.mjs
+var DATA2 = {
+  "equipment": {
+    "dumbbells": "A suitable pair of dumbbells",
+    "dumbbell": "One suitable dumbbell",
+    "kettlebell": "One suitable kettlebell",
+    "kettlebell_pair": "Two suitable kettlebells",
+    "flat_bench": "Stable bench usable flat",
+    "incline_bench": "Bench that locks on an incline",
+    "upright_bench": "Bench that locks near upright",
+    "standing_space": "Clear standing space",
+    "floor_space": "Clear floor space",
+    "walkway": "Clear walking route and turning room",
+    "fixed_support": "Fixed hand support that cannot slide or tip",
+    "overhead_clearance": "Overhead clearance",
+    "band": "Suitable resistance band",
+    "loop_band": "Continuous loop band suitable for a foot-loop march",
+    "secure_footwear": "Secure footwear for a foot-loop band",
+    "chest_anchor": "Secure band anchor at chest height",
+    "row_anchor": "Secure band anchor for seated rowing",
+    "padding": "Protective padding if needed for a thigh-supported dumbbell",
+    "towel": "Small towel for elbow support",
+    "pulldown_station": "Another complete pulldown station with seat, restraint and handle",
+    "assisted_pullup": "Counterweight-assisted pull-up machine",
+    "row_machine": "Another seated rowing machine",
+    "tbar_station": "Chest-supported T-bar station",
+    "leg_press_pin": "Another pin-loaded leg-press station",
+    "leg_press_plate": "Another plate-loaded leg-press station",
+    "plates": "Suitable weight plates",
+    "chest_machine": "Another chest-press machine",
+    "calf_standing_machine": "Another standing calf-raise station",
+    "calf_seated_machine": "Another seated calf-raise station",
+    "cable_chest": "Available cable pulley at chest height with handle",
+    "cable_low_cuff": "Available low pulley with compatible ankle cuff",
+    "cable_low_handle": "Available low pulley with curl handle",
+    "cable_high_handle": "Available high pulley with rope or pushdown handle",
+    "cable_elbow_handle": "Available pulley at elbow height with handle",
+    "reverse_fly_machine": "Another reverse-fly machine",
+    "barbell": "Suitable barbell",
+    "collars": "Compatible barbell collars",
+    "landmine_mount": "Compatible secured landmine mount",
+    "bar_clearance": "Clearance for the moving landmine bar"
+  },
+  "implies": {
+    "dumbbells": [
+      "dumbbell"
+    ],
+    "kettlebell_pair": [
+      "kettlebell"
+    ]
+  },
+  "exercises": {
+    "leg_press": {
+      "label": "Leg press",
+      "source": "squats",
+      "options": [
+        {
+          "id": "goblet_squat",
+          "label": "Goblet squat",
+          "requires": [
+            [
+              "dumbbell",
+              "kettlebell"
+            ],
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps a hip-and-knee movement for the legs, including the quadriceps and glutes.",
+          "changes": "The leg press supports your body. A goblet squat adds balance and holding a weight at your chest, so grip or torso control may limit you before your legs do.",
+          "cues": [
+            "Hold one dumbbell or kettlebell close to your chest.",
+            "Bend your hips and knees together. Let your hips move back while staying balanced over your feet.",
+            "Lower under control; stop before you lose balance or control of your pelvis or back."
+          ],
+          "note": "A squat to a bench is another variation only if a stable bench of a suitable height is free. Touch it gently; it is not a required depth target."
+        },
+        {
+          "id": "other_pin_leg_press",
+          "label": "Another pin-loaded leg press",
+          "requires": [
+            "leg_press_pin"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a supported leg press, with the hips and knees working together.",
+          "changes": "Another machine may have a different seat, footplate, range, or movement path. The weight-stack number does not transfer directly.",
+          "cues": [
+            "Check the seat and back support before loading.",
+            "Use the station's instructions for foot placement, range stops, and controls.",
+            "Move through a range you can control without losing your position against the support."
+          ],
+          "setup": "Know this station's seat adjustments, range stops, and weight-stack controls."
+        },
+        {
+          "id": "other_plate_leg_press",
+          "label": "Another plate-loaded leg press",
+          "requires": [
+            "leg_press_plate",
+            "plates"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a supported leg press for a general leg workout.",
+          "changes": "Plate loading does not tell you the machine's angle or starting resistance. Different machines do not have equivalent loads.",
+          "cues": [
+            "Check the seat, back support, footplate, and movement path.",
+            "Follow the machine's instructions for loading and releasing or engaging its stops.",
+            "Keep the movement controlled and your body supported."
+          ],
+          "setup": "Know the loading arrangement, start position, and safety stops on this particular station."
+        }
+      ],
+      "id": "leg_press",
+      "group": "Legs & hips"
+    },
+    "barbell_rdl": {
+      "label": "Barbell Romanian deadlift",
+      "source": "hinges_and_hip_extension",
+      "options": [
+        {
+          "id": "dumbbell_rdl",
+          "label": "Dumbbell Romanian deadlift",
+          "requires": [
+            "dumbbells",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Retains a hip hinge, with the hamstrings and glutes contributing while the torso stays steady.",
+          "changes": "Two separate weights change handling and available loading. This may not meet a heavy barbell strength goal.",
+          "cues": [
+            "Start tall, with a slight knee bend and the weights close to your thighs.",
+            "Move your hips back while the weights travel close to your legs. Lower only as far as you can keep control.",
+            "Bring your hips forward to stand without leaning backward. Reaching the floor is not the goal."
+          ],
+          "setup": "Be familiar with the hip hinge and with picking up and setting down the dumbbells."
+        }
+      ],
+      "id": "barbell_rdl",
+      "group": "Legs & hips"
+    },
+    "hip_thrust_machine": {
+      "label": "Hip-thrust machine",
+      "source": "hinges_and_hip_extension",
+      "options": [
+        {
+          "id": "floor_bridge",
+          "label": "Bodyweight glute bridge",
+          "requires": [
+            "floor_space"
+          ],
+          "partial": true,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps hip extension with your upper back supported.",
+          "changes": "The floor changes the range, and bodyweight may offer much less resistance than the machine. This does not preserve a heavy hip-thrust goal.",
+          "cues": [
+            "Lie on your back with your knees bent and feet planted.",
+            "Lift your pelvis without gaining height by arching your lower back.",
+            "Lower smoothly and keep the movement controlled."
+          ]
+        }
+      ],
+      "id": "hip_thrust_machine",
+      "group": "Legs & hips"
+    },
+    "chest_press_machine": {
+      "label": "Machine chest press",
+      "source": "chest_presses",
+      "options": [
+        {
+          "id": "db_bench_press",
+          "label": "Flat dumbbell bench press",
+          "requires": [
+            "dumbbells",
+            "flat_bench"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Keeps a chest-press task involving the chest, front shoulders, and triceps.",
+          "changes": "Each arm controls its own weight and path. Getting the weights into and out of position differs from using a machine.",
+          "cues": [
+            "Keep your head, upper back, and hips supported, with your feet stable.",
+            "Align your wrists above your forearms and lower smoothly through a controlled range.",
+            "Press without bouncing the weights or colliding them at the top."
+          ],
+          "setup": "Know how to get the dumbbells into and out of the pressing position on a flat bench."
+        },
+        {
+          "id": "db_floor_press",
+          "label": "Dumbbell floor press",
+          "requires": [
+            "dumbbells",
+            "floor_space"
+          ],
+          "partial": true,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Keeps a chest press when a bench is not available.",
+          "changes": "The floor limits how far the upper arms can descend. It does not preserve the full bottom range of a bench press.",
+          "cues": [
+            "Use clear floor space and a controlled way to position the dumbbells.",
+            "Lower gently until your upper arms meet the floor; do not bounce from the contact.",
+            "Press smoothly while keeping control of each weight."
+          ],
+          "setup": "Know how to position and put down the dumbbells while lying on the floor."
+        },
+        {
+          "id": "other_chest_press",
+          "label": "Another chest-press machine",
+          "requires": [
+            "chest_machine"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a supported machine chest press.",
+          "changes": "Seat height, handle position, movement path, and resistance can differ between machines.",
+          "cues": [
+            "Check and adjust the seat and handles for this station.",
+            "Keep your body supported and use a range you can control.",
+            "Press and return smoothly, following the machine's instructions."
+          ],
+          "setup": "Know this machine's seat, handle, and resistance adjustments."
+        }
+      ],
+      "id": "chest_press_machine",
+      "group": "Push"
+    },
+    "shoulder_press_machine": {
+      "label": "Machine shoulder press",
+      "source": "shoulder_presses",
+      "options": [
+        {
+          "id": "seated_db_press",
+          "label": "Seated dumbbell shoulder press with back support",
+          "requires": [
+            "dumbbells",
+            "upright_bench",
+            "overhead_clearance"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Keeps an overhead press with back support, using the shoulders and triceps.",
+          "changes": "Separate weights allow independent arm paths and require different control from the machine.",
+          "cues": [
+            "Lock the bench near upright, plant your feet, and keep your torso supported.",
+            "Press without leaning back or flaring your ribs to gain height.",
+            "Let your shoulder blades move naturally with your arms, then lower smoothly."
+          ],
+          "setup": "Know how to position and put down the dumbbells for a seated overhead press."
+        },
+        {
+          "id": "standing_db_press",
+          "label": "Standing dumbbell shoulder press",
+          "requires": [
+            "dumbbells",
+            "standing_space",
+            "overhead_clearance"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Keeps the overhead pressing movement when no suitable bench is free.",
+          "changes": "Standing removes back support and changes the demand on torso control. A seated machine load does not transfer directly.",
+          "cues": [
+            "Start with stable footing and enough room above your head.",
+            "Keep your torso controlled rather than leaning back or flaring your ribs.",
+            "Press and lower smoothly, letting your shoulder blades move with your arms."
+          ],
+          "setup": "Be familiar with positioning the weights and controlling a standing overhead press."
+        },
+        {
+          "id": "landmine_press",
+          "label": "Landmine press",
+          "requires": [
+            "landmine_mount",
+            "barbell",
+            "collars",
+            "bar_clearance",
+            "standing_space"
+          ],
+          "partial": true,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Offers an angled pressing option if changing the overhead path fits your workout.",
+          "changes": "The bar follows an angled arc. It is a partial match for a vertical overhead press.",
+          "cues": [
+            "Use a compatible, secured landmine mount and clear the bar's full moving path.",
+            "Use the stance and grip you already know for this setup.",
+            "Press and return with control, keeping your torso steady."
+          ],
+          "setup": "Already know this landmine setup. A loose barbell in a room corner does not qualify.",
+          "note": "The listed setup is for the bar itself. If adding load, also confirm suitable plates and use the required collar."
+        }
+      ],
+      "id": "shoulder_press_machine",
+      "group": "Push"
+    },
+    "seated_cable_row": {
+      "label": "Seated cable row",
+      "source": "horizontal_rows",
+      "options": [
+        {
+          "id": "incline_db_row",
+          "label": "45-degree chest-supported dumbbell row",
+          "requires": [
+            "dumbbells",
+            "incline_bench"
+          ],
+          "partial": false,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps a rowing action for the back and rear shoulders, with the arms assisting.",
+          "changes": "Chest support reduces independent torso stabilization compared with an unsupported seated row. Body position, resistance direction, and loading also change.",
+          "cues": [
+            "Lock the bench around 45\xB0. Keep your chest on the pad and your feet supported.",
+            "Brace your torso and keep your neck aligned. Row your elbows back while gently bringing your shoulder blades together.",
+            "Avoid shrugging, pushing your head forward, or forcing your elbows far behind you. Lower under control."
+          ]
+        },
+        {
+          "id": "seated_band_row",
+          "label": "Seated band row",
+          "requires": [
+            "band",
+            "row_anchor",
+            "floor_space"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a seated rowing arrangement more closely than a standing free-weight row.",
+          "changes": "Band resistance changes as it stretches. Its feel and load differ from a cable stack.",
+          "cues": [
+            "Use a suitable band, secure rowing anchor, and clear sitting space.",
+            "Keep your torso steady and neck aligned as you row.",
+            "Return under control without letting the band pull you out of position."
+          ],
+          "setup": "Know how to secure and check this band-and-anchor arrangement."
+        },
+        {
+          "id": "other_row_machine",
+          "label": "Seated machine row",
+          "requires": [
+            "row_machine"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a seated rowing movement for the back and rear shoulders.",
+          "changes": "The handle path and any chest support may differ from your cable row.",
+          "cues": [
+            "Adjust the seat, handles, and chest support if the station has it.",
+            "Row with your neck aligned and shoulders away from your ears.",
+            "Return smoothly without swinging your torso."
+          ],
+          "setup": "Know this rowing machine's adjustments and starting position."
+        },
+        {
+          "id": "supported_tbar_row",
+          "label": "Chest-supported T-bar row",
+          "requires": [
+            "tbar_station"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a rowing action with support for the chest.",
+          "changes": "This is chest-supported rather than seated. The grip, loading, and path depend on the station.",
+          "cues": [
+            "Check that this is a chest-supported T-bar station, with an appropriate pad and footholds.",
+            "Keep your chest against the pad and your neck aligned while rowing.",
+            "Return under control without shrugging or lifting your torso from the support."
+          ],
+          "setup": "Know the station's loading, starting position, and release controls."
+        }
+      ],
+      "id": "seated_cable_row",
+      "group": "Pull"
+    },
+    "lat_pulldown": {
+      "label": "Lat pulldown",
+      "source": "vertical_pulls",
+      "options": [
+        {
+          "id": "other_pulldown",
+          "label": "Another front pulldown station",
+          "requires": [
+            "pulldown_station"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Keeps the overhead-to-body pulling task.",
+          "changes": "Check the grip, support, and movement path; a different stack setting is not an equivalent load.",
+          "cues": [
+            "Use a complete station with a seat, thigh restraint, and suitable handle.",
+            "Keep your feet stable, thighs secured, and torso steady as your elbows move down beside you.",
+            "Pull in front of your head and return the handle upward under control."
+          ],
+          "setup": "Know how to adjust the thigh restraint, handle, and resistance."
+        },
+        {
+          "id": "assisted_pullup",
+          "label": "Counterweight-assisted pull-up",
+          "requires": [
+            "assisted_pullup"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Retains an overhead pulling movement when an appropriate assistance machine is free.",
+          "changes": "Your body moves relative to the handles, and the support differs. More counterweight assistance generally makes the movement easier; it is not a pulldown load.",
+          "cues": [
+            "Follow the machine's instructions for the steps, moving support, and assistance setting.",
+            "Use a controlled overhead pull with a steady torso.",
+            "Return and exit the support using the setup you know."
+          ],
+          "setup": "Know how to enter and exit this machine and how its assistance platform works."
+        }
+      ],
+      "id": "lat_pulldown",
+      "group": "Pull"
+    },
+    "farmer_carry": {
+      "label": "Two-sided farmer carry",
+      "source": "carries",
+      "options": [
+        {
+          "id": "db_farmer_carry",
+          "label": "Two-dumbbell farmer carry",
+          "requires": [
+            "dumbbells",
+            "walkway"
+          ],
+          "partial": false,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps a two-sided loaded walking task.",
+          "changes": "Grip, handle shape, and available load differ from dedicated carry handles. Light dumbbells may not meet a heavy-carry goal.",
+          "cues": [
+            "Hold one weight beside each hip and stand tall.",
+            "Walk with controlled steps without swinging the weights into your legs.",
+            "Turn deliberately with enough clear room; do not weave through other exercisers."
+          ]
+        },
+        {
+          "id": "kb_farmer_carry",
+          "label": "Two-kettlebell farmer carry",
+          "requires": [
+            "kettlebell_pair",
+            "walkway"
+          ],
+          "partial": false,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps one weight on each side while walking.",
+          "changes": "Kettlebell handles and weight positions feel different from dedicated carry handles or dumbbells.",
+          "cues": [
+            "Hold one kettlebell beside each hip and stand tall.",
+            "Use controlled steps and keep the weights from swinging into your legs.",
+            "Leave clear room to turn and set the weights down."
+          ]
+        },
+        {
+          "id": "farmer_hold",
+          "label": "Stationary farmer hold",
+          "requires": [
+            "dumbbells",
+            "standing_space"
+          ],
+          "partial": true,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Offers a narrower grip-and-holding option when there is no clear walking route.",
+          "changes": "It removes walking and the changing demands of each step. This does not complete a planned walking task, and seconds do not convert to distance.",
+          "cues": [
+            "Stand in clear space with one dumbbell beside each hip.",
+            "Keep your torso upright and the weights controlled.",
+            "Set the weights down deliberately when you finish the hold."
+          ]
+        }
+      ],
+      "id": "farmer_carry",
+      "group": "Carry"
+    },
+    "suitcase_carry": {
+      "label": "Kettlebell suitcase carry",
+      "source": "carries",
+      "options": [
+        {
+          "id": "db_suitcase_carry",
+          "label": "Single-dumbbell suitcase carry",
+          "requires": [
+            "dumbbell",
+            "walkway"
+          ],
+          "partial": false,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps the original one-sided carrying task.",
+          "changes": "The handle and weight position differ from a kettlebell. Adding a second weight would change the task.",
+          "cues": [
+            "Carry one dumbbell at your side along a clear route.",
+            "Keep your trunk upright rather than leaning toward or away from the weight.",
+            "Use controlled steps and follow your existing plan's side allocation."
+          ]
+        }
+      ],
+      "id": "suitcase_carry",
+      "group": "Carry"
+    },
+    "cable_pallof": {
+      "label": "Cable Pallof press",
+      "source": "core_tasks",
+      "options": [
+        {
+          "id": "band_pallof",
+          "label": "Standing band Pallof press",
+          "requires": [
+            "band",
+            "chest_anchor",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps the task of resisting a sideways pull without letting your torso twist.",
+          "changes": "Band resistance changes with stretch. It does not reproduce a cable-stack setting.",
+          "cues": [
+            "Stand sideways to a secure chest-height anchor, holding the band at your chest.",
+            "Keep your ribs and pelvis facing forward as your hands move straight away from your chest.",
+            "Return under control. Choose a position where the pull does not force your body to turn."
+          ],
+          "note": "A loose railing, movable bench, or unknown attachment point is not a confirmed band anchor."
+        },
+        {
+          "id": "other_cable_pallof",
+          "label": "Pallof press at another cable station",
+          "requires": [
+            "cable_chest",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps the cable task of resisting torso rotation against a sideways pull.",
+          "changes": "The pulley and handle must suit a chest-height setup; another cable station may feel different.",
+          "cues": [
+            "Set a suitable handle at chest height and stand sideways to the pulley.",
+            "Keep your ribs and pelvis facing forward as you move your hands away from your chest.",
+            "Return smoothly without letting your torso turn."
+          ],
+          "setup": "Know the pulley adjustment, handle connection, and standing position."
+        }
+      ],
+      "id": "cable_pallof",
+      "group": "Core"
+    },
+    "ab_wheel": {
+      "label": "Ab-wheel rollout",
+      "source": "core_tasks",
+      "options": [
+        {
+          "id": "forearm_plank",
+          "label": "Forearm plank",
+          "requires": [
+            "floor_space"
+          ],
+          "partial": true,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps a trunk-control task that resists back arching.",
+          "changes": "A plank removes the wheel's moving reach and lever change. It is a partial match with no exact repetition-to-hold conversion.",
+          "cues": [
+            "Support your body on your forearms and toes in clear floor space.",
+            "Keep your trunk controlled rather than allowing your pelvis to sag.",
+            "Breathe steadily while holding the position you can control."
+          ]
+        }
+      ],
+      "id": "ab_wheel",
+      "group": "Core"
+    },
+    "standing_calf_machine": {
+      "label": "Standing calf-raise machine",
+      "source": "calves",
+      "options": [
+        {
+          "id": "standing_db_calf",
+          "label": "Supported standing dumbbell calf raise",
+          "requires": [
+            "dumbbell",
+            "fixed_support",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps a standing heel raise with the knees extended.",
+          "changes": "Hand support and available loading differ. Starting on the floor limits heel descent compared with a raised machine platform.",
+          "cues": [
+            "Hold a dumbbell in one hand and use fixed support with the other.",
+            "Begin with both feet on level ground, knees extended without forcefully locking them.",
+            "Raise and lower your heels under control."
+          ],
+          "note": "A movable bench qualifies as hand support only if it cannot slide or tip. A step is a separate setup, not assumed here."
+        },
+        {
+          "id": "other_standing_calf",
+          "label": "Another standing calf-raise station",
+          "requires": [
+            "calf_standing_machine"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a supported standing calf-raise task.",
+          "changes": "Platform height, body support, and available load vary between machines.",
+          "cues": [
+            "Check the support and foot platform on this station.",
+            "Keep your knees extended without forcefully locking them.",
+            "Raise and lower your heels through a range you can control."
+          ],
+          "setup": "Know this station's start position, supports, and loading controls."
+        }
+      ],
+      "id": "standing_calf_machine",
+      "group": "Calves & hip flexors"
+    },
+    "seated_calf_machine": {
+      "label": "Seated calf-raise machine",
+      "source": "calves",
+      "options": [
+        {
+          "id": "seated_db_calf",
+          "label": "Seated dumbbell calf raise",
+          "requires": [
+            "dumbbell",
+            "flat_bench",
+            "padding"
+          ],
+          "partial": true,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps a bent-knee heel raise when the seated calf station is unavailable.",
+          "changes": "This is a limited-load option. Floor contact and how securely you can hold the weight may limit the range and resistance.",
+          "cues": [
+            "Sit on a stable bench with your knees bent around 90\xB0 and feet planted.",
+            "Secure the dumbbell by hand on the lower thigh above the knee, with padding as needed\u2014not directly on the kneecap.",
+            "Raise and lower the heel under control. Do not use this setup if the weight rolls, slips, or cannot be held comfortably and securely."
+          ],
+          "note": "The soleus contributes in both seated and standing raises. Knee position changes the gastrocnemius's length; seated does not mean soleus only."
+        },
+        {
+          "id": "other_seated_calf",
+          "label": "Another seated calf-raise station",
+          "requires": [
+            "calf_seated_machine"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a seated, bent-knee heel raise.",
+          "changes": "Pad position, foot platform, and loading can differ from the original machine.",
+          "cues": [
+            "Adjust the seat and thigh support using the station's instructions.",
+            "Keep the bent-knee setup steady while raising and lowering your heels.",
+            "Use a controlled range and check the release controls before starting."
+          ],
+          "setup": "Know this machine's thigh pad, loading, and release controls."
+        }
+      ],
+      "id": "seated_calf_machine",
+      "group": "Calves & hip flexors"
+    },
+    "cable_hip_march": {
+      "label": "Standing cable hip-flexion march",
+      "source": "hip_flexors",
+      "options": [
+        {
+          "id": "loop_band_march",
+          "label": "Standing loop-band march",
+          "requires": [
+            "loop_band",
+            "secure_footwear",
+            "fixed_support",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Keeps lifting the thigh forward at the hip.",
+          "changes": "The band changes the resistance direction and amount. Your standing foot becomes part of the anchor arrangement.",
+          "cues": [
+            "Use a suitable continuous loop around the forefeet, with the standing foot securing its side underfoot.",
+            "Hold fixed support, stand tall, and lift one knee while controlling your trunk and pelvis.",
+            "Return smoothly. Stop before leaning back, hiking the pelvis, or losing the band's position."
+          ],
+          "setup": "Know this secure foot-loop arrangement. A handled tube or a mini-band above the knees is a different setup."
+        },
+        {
+          "id": "other_cable_march",
+          "label": "Standing cable march at another pulley",
+          "requires": [
+            "cable_low_cuff",
+            "fixed_support",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps the standing cable hip-flexion movement.",
+          "changes": "You need the full low-pulley and ankle-cuff arrangement, not just any free cable station.",
+          "cues": [
+            "Check the compatible cuff, secure connection, and fixed hand support.",
+            "Stand tall and lift the thigh forward without leaning back or hiking your pelvis.",
+            "Return your foot smoothly while keeping your torso controlled."
+          ],
+          "setup": "Know how to secure the ankle cuff and position yourself at the low pulley."
+        }
+      ],
+      "id": "cable_hip_march",
+      "group": "Calves & hip flexors"
+    },
+    "cable_biceps_curl": {
+      "label": "Standing cable biceps curl",
+      "source": "arm_isolation",
+      "options": [
+        {
+          "id": "db_curl",
+          "label": "Standing dumbbell biceps curl",
+          "requires": [
+            "dumbbells",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps elbow bending with a palm-forward grip.",
+          "changes": "Gravity loads dumbbells differently from a cable, so the feel through the repetition changes.",
+          "cues": [
+            "Start with your arms beside your torso and palms facing forward.",
+            "Bend your elbows while keeping the upper arms reasonably steady.",
+            "Lower smoothly without swinging your torso to start the next repetition."
+          ]
+        },
+        {
+          "id": "other_cable_curl",
+          "label": "Curl at another low cable pulley",
+          "requires": [
+            "cable_low_handle",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a cable curl with a palm-forward grip.",
+          "changes": "The low pulley needs a suitable handle or curl bar. Stack labels and pulley arrangements may differ.",
+          "cues": [
+            "Connect and check a suitable curl handle at the low pulley.",
+            "Bend your elbows with your upper arms reasonably steady.",
+            "Lower under control rather than swinging your torso."
+          ],
+          "setup": "Know the pulley, handle connection, and resistance adjustment."
+        }
+      ],
+      "id": "cable_biceps_curl",
+      "group": "Arms & shoulders"
+    },
+    "triceps_pushdown": {
+      "label": "Cable triceps pushdown",
+      "source": "arm_isolation",
+      "options": [
+        {
+          "id": "db_kickback",
+          "label": "Bench-supported dumbbell triceps kickback",
+          "requires": [
+            "dumbbell",
+            "flat_bench",
+            "standing_space"
+          ],
+          "partial": true,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Keeps elbow extension using the triceps.",
+          "changes": "The torso position, shoulder angle, and resistance through the movement differ from a pushdown. This is a partial match.",
+          "cues": [
+            "Support one hand on a stable bench and hinge with your back controlled.",
+            "Keep the working upper arm alongside your torso as you straighten the elbow.",
+            "Bend the elbow again under control without swinging the upper arm."
+          ],
+          "setup": "Be familiar with the supported hinge and the working-arm position."
+        },
+        {
+          "id": "other_pushdown",
+          "label": "Pushdown at another high pulley",
+          "requires": [
+            "cable_high_handle",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps the original cable elbow-extension task.",
+          "changes": "Another pulley and attachment can change the feel. The required rope or pushdown handle must also be free.",
+          "cues": [
+            "Check the attachment and high-pulley connection.",
+            "Keep your torso controlled and your upper arms steady as you straighten the elbows.",
+            "Return smoothly through a range you can control."
+          ],
+          "setup": "Know the high-pulley attachment and resistance adjustment."
+        }
+      ],
+      "id": "triceps_pushdown",
+      "group": "Arms & shoulders"
+    },
+    "reverse_pec_deck": {
+      "label": "Reverse pec-deck / rear-delt machine",
+      "source": "shoulder_accessories",
+      "options": [
+        {
+          "id": "incline_reverse_fly",
+          "label": "Incline chest-supported dumbbell reverse fly",
+          "requires": [
+            "dumbbells",
+            "incline_bench"
+          ],
+          "partial": false,
+          "familiar": false,
+          "discovery_only": false,
+          "why": "Keeps the rear-shoulder fly action.",
+          "changes": "Support and resistance through the arc differ from a machine. A row would add a larger elbow-bending action.",
+          "cues": [
+            "Lock the bench around 45\xB0, keep your chest supported, and plant your feet.",
+            "Raise your arms out to the sides with a small, relatively constant elbow bend.",
+            "Lower smoothly without throwing your head forward or lifting your torso from the pad."
+          ]
+        },
+        {
+          "id": "other_reverse_fly",
+          "label": "Another reverse-fly machine",
+          "requires": [
+            "reverse_fly_machine"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps a rear-shoulder fly rather than changing to a row.",
+          "changes": "Seat, handles, and the guided arc may differ between machines.",
+          "cues": [
+            "Adjust the seat and handles for the station's reverse-fly position.",
+            "Use a relatively constant elbow bend as you open the arms.",
+            "Return with control, keeping your torso supported."
+          ],
+          "setup": "Know this station's reverse-fly configuration and seat adjustments."
+        }
+      ],
+      "id": "reverse_pec_deck",
+      "group": "Arms & shoulders"
+    },
+    "cable_external_rotation": {
+      "label": "Cable external rotation, elbow beside body",
+      "source": "shoulder_accessories",
+      "options": [
+        {
+          "id": "sidelying_external_rotation",
+          "label": "Side-lying dumbbell external rotation",
+          "requires": [
+            "dumbbell",
+            "floor_space",
+            "towel"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": false,
+          "why": "Keeps the specified shoulder external-rotation task with the upper arm beside the body.",
+          "changes": "Lying on your side changes your orientation to gravity. Simply turning a dumbbell sideways while standing would not recreate the original cable resistance.",
+          "cues": [
+            "Lie on the opposite side. Place a small towel between your working elbow and ribs, with the elbow bent around 90\xB0.",
+            "Use a suitable light dumbbell and rotate your forearm upward without rolling your torso backward.",
+            "Return under control while keeping the upper arm beside your body."
+          ],
+          "setup": "Know this side-lying position and use a dumbbell light enough to control the rotation."
+        },
+        {
+          "id": "other_cable_rotation",
+          "label": "External rotation at another elbow-height pulley",
+          "requires": [
+            "cable_elbow_handle",
+            "standing_space"
+          ],
+          "partial": false,
+          "familiar": true,
+          "discovery_only": true,
+          "why": "Keeps cable external rotation with the elbow beside the body.",
+          "changes": "The pulley needs to be at elbow height with a compatible handle. This does not cover every shoulder-rotation angle.",
+          "cues": [
+            "Set the compatible handle at elbow height.",
+            "Keep your upper arm beside your torso as you rotate the forearm outward.",
+            "Return smoothly without turning your torso to move the handle."
+          ],
+          "setup": "Know the elbow-height cable arrangement and handle connection."
+        }
+      ],
+      "id": "cable_external_rotation",
+      "group": "Arms & shoulders"
+    }
+  },
+  "sources": {
+    "substitution_principles": {
+      "title": "Choosing a Gym Equipment Swap",
+      "references": []
+    },
+    "squats": {
+      "title": "Squats: Replacing an Unavailable Leg Press",
+      "references": [
+        {
+          "label": "ACE: seated leg press",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/154/seated-leg-press/"
+        },
+        {
+          "label": "NASM: goblet squat",
+          "url": "https://www.nasm.org/resource-center/exercise-library/goblet-squat"
+        }
+      ]
+    },
+    "hinges_and_hip_extension": {
+      "title": "Hip Hinges and Hip Extension: Keep the Original Task",
+      "references": [
+        {
+          "label": "NASM: dumbbell Romanian deadlift",
+          "url": "https://www.nasm.org/resource-center/exercise-library/dumbbell-romanian-deadlift"
+        },
+        {
+          "label": "ACE: Romanian deadlift technique",
+          "url": "https://www.acefitness.org/continuing-education/prosource/january-2016/5767/ace-technique-series-romanian-deadlift/"
+        },
+        {
+          "label": "ACE: glute bridge",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/"
+        },
+        {
+          "label": "CrossFit: GHD extension variants",
+          "url": "https://www.crossfit.com/essentials/hip-back-and-hip-back-extensions"
+        }
+      ]
+    },
+    "chest_presses": {
+      "title": "Chest Presses: Preserve the Pressing Direction",
+      "references": [
+        {
+          "label": "ACE: dumbbell chest press",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/19/chest-press/"
+        },
+        {
+          "label": "ACE: chest exercise discussion",
+          "url": "https://www.acefitness.org/resources/pros/expert-articles/8972/be-a-chest-day-champion-an-evidence-based-approach-to-training-the-chest/"
+        }
+      ]
+    },
+    "shoulder_presses": {
+      "title": "Shoulder Presses: Overhead and Angled Options",
+      "references": [
+        {
+          "label": "ACE: seated dumbbell shoulder press",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/43/seated-shoulder-press/"
+        },
+        {
+          "label": "ACE: landmine training",
+          "url": "https://www.acefitness.org/continuing-education/certified/september-2025/8948/the-ace-workout-builder-for-landmine-training/"
+        }
+      ]
+    },
+    "horizontal_rows": {
+      "title": "Rows: Replacing an Unavailable Seated Cable Row",
+      "references": [
+        {
+          "label": "ACE's shoulder-exercise reference",
+          "url": "https://contentcdn.eacefitness.com/certifiednews/images/article/pdfs/ShoulderExercises.pdf"
+        }
+      ]
+    },
+    "vertical_pulls": {
+      "title": "Pulldowns and Pull-Ups: Preserve the Overhead Pull",
+      "references": [
+        {
+          "label": "NASM: lat-pulldown biomechanics",
+          "url": "https://www.nasm.org/resource-center/blog/training/the-biomechanics-of-the-lat-pulldown-muscles-grip-and-form"
+        }
+      ]
+    },
+    "carries": {
+      "title": "Carrying Weights: Equipment and Walking Space Both Matter",
+      "references": [
+        {
+          "label": "ACE: farmer's carry",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/359/farmer-s-carry/"
+        },
+        {
+          "label": "ACE: strongman training",
+          "url": "https://www.acefitness.org/continuing-education/prosource/equipment-special-issue/4994/strongman-training-for-your-clients/"
+        }
+      ]
+    },
+    "core_tasks": {
+      "title": "Core: Resist Twisting, Resist Arching, or Rotate Deliberately",
+      "references": [
+        {
+          "label": "ACE: anti-rotation exercises",
+          "url": "https://www.acefitness.org/resources/pros/expert-articles/5625/7-exercises-to-create-an-anti-rotation-progression-sequence/"
+        },
+        {
+          "label": "NSCA: Foundations of Fitness Programming",
+          "url": "https://www.nsca.com/contentassets/8323553f698a466a98220b21d9eb9a65/foundationsoffitnessprogramming_201508.pdf"
+        }
+      ]
+    },
+    "calves": {
+      "title": "Calf Raises: Keep the Knee Position in Mind",
+      "references": [
+        {
+          "label": "ACE: supported standing calf raise",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/73/standing-calf-raises-wall/"
+        },
+        {
+          "label": "Kinoshita and colleagues, 2023",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/"
+        }
+      ]
+    },
+    "hip_flexors": {
+      "title": "Hip Flexors: Replacing a Standing Cable March",
+      "references": [
+        {
+          "label": "ACE: hip exercises using a loop band",
+          "url": "https://www.acefitness.org/resources/pros/expert-articles/6315/8-hip-strengthening-exercises-using-the-versa-loop/"
+        }
+      ]
+    },
+    "arm_isolation": {
+      "title": "Arms: Keep Curls and Triceps Work Distinct",
+      "references": [
+        {
+          "label": "ACE: functional fitness study, station 8",
+          "url": "https://www.acefitness.org/getfit/studies/functionfitness.pdf"
+        },
+        {
+          "label": "ACE: biceps exercise discussion",
+          "url": "https://www.acefitness.org/resources/pros/expert-articles/9033/building-better-biceps-evidence-based-exercises-for-strength-and-function/"
+        }
+      ]
+    },
+    "shoulder_accessories": {
+      "title": "Shoulder Accessories: Raises, Rear Flyes, and Rotation",
+      "references": [
+        {
+          "label": "ACE: incline reverse fly",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/34/incline-reverse-fly/"
+        },
+        {
+          "label": "HSS: side-lying external rotation",
+          "url": "https://www.hss.edu/health-library/move-better/exercises-shoulder-impingement"
+        },
+        {
+          "label": "ACE: prone shoulder formations",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/249/prone-scapular-shoulder-stabilization-series-i-y-t-w-o-formation/"
+        }
+      ]
+    }
+  }
+};
+
+// ../gym-swap-site/dist/prototype/a1-more-rows.mjs?v=2.8.2
 var review2 = { batch: "a1-completion-2026-10-13", basis: "Michael approved the full A1 review and its exact setups; directed comparisons remain separate. Existing instruction material is reused where applicable." };
 var ref = (label, url, scope) => ({ label, url, scope });
 var ace = ref("ACE: Single-arm row", "https://www.acefitness.org/resources/everyone/exercise-library/126/single-arm-row/", "Supported rowing mechanics; equipment and support variations are reviewed Gym Swap adaptations.");
 var cable = ref("ACE: Seated row", "https://www.acefitness.org/resources/everyone/exercise-library/48/seated-row/", "Cable rowing and controlled torso position; no prescription or substitution endorsement adopted.");
 var nsca = ref("NSCA: Teaching resistance-training movement patterns", "https://www.nsca.com/contentassets/3d09f06f0b4c4f6fbd8cc382ed1f3d4a/ptq-10.2.1-progressive-strategies-for-teaching-fundamental-resistance-training-movement-patterns.pdf", "Supported, inverted and suspension rowing; comparison tiers are reviewed coaching judgments.");
 var landmine = ref("NSCA: The Landmine Row", "https://www.researchgate.net/profile/Anthony-Weldon/publication/365629162_Exercise_Technique_The_Landmine_Row/links/66163ef139e7641c0ba88732/Exercise-Technique-The-Landmine-Row.pdf", "Alongside-bar single-arm and unsupported two-hand landmine technique.");
-var machineBase = DATA.exercises.seated_cable_row.options.find((c) => c.id === "other_row_machine");
-var tbarBase = DATA.exercises.seated_cable_row.options.find((c) => c.id === "supported_tbar_row");
+var machineBase = DATA2.exercises.seated_cable_row.options.find((c) => c.id === "other_row_machine");
+var tbarBase = DATA2.exercises.seated_cable_row.options.find((c) => c.id === "supported_tbar_row");
 var a1RowEquipment = {
   row_kettlebell_pair: "Two suitable kettlebells with leg and floor clearance for rowing",
   seated_row_station: "Low-cable row station with seat, foot braces and close neutral handle",
@@ -8127,15 +9208,15 @@ var a1MoreRows = [
   }
 ].map((record3) => ({ ...record3, cue: record3.cues[0], family: "row", review: review2, sourceChecked: "2026-10-13" }));
 
-// ../gym-swap-site/dist/prototype/a1-pulls.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/a1-pulls.mjs?v=2.8.2
 var review3 = { batch: "a1-completion-2026-10-13", basis: "Michael approved the full A1 vertical-pull menu, both exact band arrangements, upright foot-assisted pulls and the distinction between assisted lowering emphasis and unsupported negatives." };
 var ref2 = (label, url, scope) => ({ label, url, scope });
 var pulldown = ref2("NASM: Lat-pulldown mechanics", "https://www.nasm.org/resource-center/blog/training/the-biomechanics-of-the-lat-pulldown-muscles-grip-and-form", "Front vertical-pull mechanics; exact disclosed support and implement variants are reviewed synthesis.");
 var pullup = ref2("NASM: Chin-ups and pull-ups", "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked", "Overhand pulling and assistance; no strength threshold, progression prescription or guaranteed outcome adopted.");
 var trx = ref2("TRX: Upright foot-assisted pull-up", "https://www.trxtraining.com/blogs/news/trx-moves-of-the-week-trx-for-fun", "Upright position below the anchor, grounded feet and controlled return. The ring and fixed-bar adaptations are Michael-reviewed setups.");
 var chain = ref2("ACE: Kinetic chain", "https://www.acefitness.org/fitness-certifications/ace-answers/exam-preparation-blog/2929/what-is-the-kinetic-chain/", "Fixed-bar pull-up versus pulldown mechanics; no universal safety, stability or rehabilitation claim adopted.");
-var legacy = DATA.exercises.lat_pulldown.options.find((c) => c.id === "other_pulldown");
-var assist = DATA.exercises.lat_pulldown.options.find((c) => c.id === "assisted_pullup");
+var legacy = DATA2.exercises.lat_pulldown.options.find((c) => c.id === "other_pulldown");
+var assist = DATA2.exercises.lat_pulldown.options.find((c) => c.id === "assisted_pullup");
 var a1PullEquipment = {
   front_pulldown_station: "Complete front-pulldown station with seat, thigh restraint and overhand bar",
   seated_dual_pulldown: "Overhead dual-cable station with seat, thigh restraint and two neutral handles",
@@ -8398,8 +9479,336 @@ var a1Pulls = [
   }
 ].map((record3) => ({ ...record3, cue: record3.cues[0], family: record3.family ?? "vertical_pull", review: review3, sourceChecked: "2026-10-13" }));
 
-// ../gym-swap-site/dist/prototype/a1-comparisons.mjs?v=2.8.0
-var review4 = { batch: "a1-completion-2026-10-13", basis: "Michael approved all 62 A1 comparisons and six execution variants." };
+// ../gym-swap-site/dist/prototype/a1-content.mjs?v=2.8.0
+var review4 = {
+  batch: "a1-rows-group1-2026-10-13",
+  basis: "Michael approved the complete A1 review, full-range pin resets, standing Kroc rows with limited body movement, and opposite-bell support for gorilla rows. Comparisons are reviewed coaching synthesis, not source-author substitution prescriptions."
+};
+var refs2 = {
+  barbell: { label: "ACE: Bent-over row", url: "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/", scope: "Held-hinge barbell rowing mechanics. The neutral two-dumbbell setup is an explicitly reviewed implement variation." },
+  single: { label: "ACE: Single-arm row", url: "https://www.acefitness.org/resources/everyone/exercise-library/126/single-arm-row/", scope: "Hand-and-knee bench support and controlled one-arm dumbbell rowing." },
+  landmine: { label: "Lincoln and colleagues: The Landmine Row (NSCA)", url: "https://www.researchgate.net/profile/Anthony-Weldon/publication/365629162_Exercise_Technique_The_Landmine_Row/links/66163ef139e7641c0ba88732/Exercise-Technique-The-Landmine-Row.pdf", scope: "Meadows row: perpendicular stance, sleeve grip, thigh bracing and outward elbow path. No loading prescription or clinical claim is adopted." },
+  pin: { label: "John Gaglione: Dead-stop rack row", url: "https://t-nation.com/t/10-unconventional-upper-body-exercises/285856", scope: "Rack-supported reset mechanism; the source uses a supinated grip. Our overhand grip, individually chosen trunk angle and pins at full intended bottom reach are Michael-approved adaptations." },
+  kroc: { label: "Kroc Rows \u2014 101: original technique explanation", url: "https://t-nation.com/t/kroc-rows-101/284491", scope: "Standing hand support, lower-rib finish and limited body movement. Heavy/high-repetition, failure and performance prescriptions are not adopted." },
+  gorilla: { label: "Daniel Aipa: Gorilla row", url: "https://archive.t-nation.com/training/tip-do-the-gorilla-row/", scope: "Alternating floor-reset kettlebell row toward the hip; exact grounded-support version confirmed by Michael." },
+  gorillaSupport: { label: "OPEX: Kettlebell gorilla row", url: "https://www.youtube.com/watch?v=DhxkHHRez7w", scope: "The published written description specifies pressing the opposite kettlebell into the floor. Video execution was not independently assessed; our hip/lower-rib finish follows the Aipa setup." },
+  renegade: { label: "NASM: Renegade row and trunk control", url: "https://www.nasm.org/resource-center/blog/training/best-abs-exercises", scope: "Rowing from a plank creates a demand to resist rotation. Stable nonrolling dumbbells, spread feet and no added push-up define this reviewed version." }
+};
+var a1Content2 = [
+  {
+    id: "two_db_bent_over_row",
+    name: "Two-dumbbell bent-over row",
+    focus: "Row with both arms while holding an unsupported hip hinge.",
+    expect: "Each hand controls its own weight; both arms pull together.",
+    needs: "Suitable dumbbell pair \xB7 clear standing and pickup space",
+    requires: ["row_dumbbell_pair", "standing_space"],
+    aliases: ["two db bent over row", "double dumbbell bent over row", "bilateral dumbbell bent over row"],
+    cue: "Hold the hinge steady; row both weights together.",
+    setup: "Stand on both feet with a dumbbell in each hand, palms facing each other. Soften the knees and move the hips back into a hinge you can hold. Let the arms hang with room for the weights to move. No bench or free-hand support is used.",
+    cues: ["Keep the feet planted and the torso steady as both elbows travel back toward the lower ribs.", "Lift without standing up or swinging the weights; let each hand follow a comfortable path.", "Lower both weights under control until the arms extend. Keep holding the hinge between repetitions, then set the weights down with control."],
+    context: "The independent weights change handling compared with a shared bar. Holding the torso in position is part of this exercise; chest support and alternating arms are different setups. Choose weights for this movement without converting from a machine or another row.",
+    armPath: "Both elbows move back beside the torso; hands finish near the lower ribs.",
+    resistanceDirection: "Gravity acts downward on two independently held dumbbells.",
+    references: [refs2.barbell, refs2.single]
+  },
+  {
+    id: "barbell_bent_over_row",
+    name: "Barbell bent-over row \u2014 overhand",
+    focus: "Two-arm rowing while holding an unsupported hip hinge.",
+    expect: "The hands share one bar; the load stays suspended between repetitions.",
+    needs: "Barbell and suitable loading arrangement \xB7 clear pickup and standing space",
+    requires: ["barbell_load", "standing_space"],
+    aliases: ["barbell bent over row", "bb bent over row", "overhand barbell row"],
+    cue: "Keep the hinge; bring the bar toward your lower torso.",
+    setup: "Use a barbell with suitable plates and collars, with space to pick it up and set it down. Take an overhand grip that lets the bar clear the legs. Plant both feet, soften the knees and hinge back, holding the torso steady with the arms hanging.",
+    cues: ["Draw the elbows back to row the bar toward the lower torso without standing up or driving through the legs.", "Keep the grip secure and the trunk position steady as the bar travels.", "Lower under control until the arms extend. Keep the bar suspended between repetitions; finish by setting it down under control."],
+    context: "This is an overhand continuous row. Floor-reset Pendlay rows and rack pin-reset rows have a different start between repetitions. A shared bar links the hands; weights from another exercise do not establish the load for this one.",
+    armPath: "Both elbows travel back; the bar finishes near the lower torso.",
+    resistanceDirection: "Gravity acts downward on one bar held by both hands.",
+    references: [refs2.barbell]
+  },
+  {
+    id: "bench_single_arm_db_row",
+    name: "Single-arm dumbbell row \u2014 hand-and-knee bench support",
+    focus: "One-arm rowing with the opposite hand and knee supported.",
+    expect: "The bench provides support while one arm controls the dumbbell.",
+    needs: "One suitable dumbbell \xB7 stable flat bench \xB7 movement space",
+    requires: ["single_dumbbell", "row_flat_bench", "standing_space"],
+    aliases: ["hand and knee supported dumbbell row", "bench supported single arm db row", "single arm dumbbell bench row"],
+    cue: "Keep the support steady; row without turning the torso.",
+    setup: "Place the nonworking hand and same-side knee on a stable flat bench. Plant the opposite foot on the floor and hold the dumbbell in that hand beside the bench. Position the torso over the support with room for the weight to hang and move.",
+    cues: ["Keep the supporting hand, knee and foot steady while the working elbow travels back toward the lower ribs.", "Avoid deliberately turning the torso to lift the weight.", "Lower the dumbbell under control until the arm extends. Set it down before changing the support arrangement to work the other side."],
+    context: "This exact version uses hand-and-knee bench support. A standing hand-supported row, a chest-supported row and a Kroc row have different support or movement demands. A unilateral row does not supply an automatic per-side conversion from a two-arm prescription.",
+    armPath: "One elbow travels beside the torso; the dumbbell finishes near the lower ribs.",
+    resistanceDirection: "Gravity acts downward on one dumbbell; the other hand and knee provide bench support.",
+    references: [refs2.single]
+  },
+  {
+    id: "meadows_row",
+    name: "Meadows row \u2014 thigh-braced",
+    focus: "One-arm landmine rowing with an outward elbow path.",
+    expect: "A thigh brace supports the torso while the hand follows the anchored bar\u2019s arc.",
+    needs: "Secured landmine and loaded bar \xB7 usable sleeve grip \xB7 plate and standing clearance",
+    requires: ["landmine_setup", "barbell_load", "landmine_sleeve_space", "standing_space"],
+    aliases: ["meadows row", "thigh braced meadows row"],
+    cue: "Brace on the forward thigh; row the sleeve with the elbow outward.",
+    setup: "Secure the bar in a landmine attachment and load it with suitable plates and a collar, leaving a usable sleeve grip. Stand perpendicular to the bar in a staggered stance. Hinge over, brace the nonworking forearm on the forward thigh and take an overhand sleeve grip with the working hand. Check plate and body clearance before rowing.",
+    cues: ["Keep the thigh brace and feet steady as the working elbow travels up and outward; bring the sleeve toward the side of the ribcage.", "Follow the bar\u2019s anchored arc without wrenching the torso around to finish the pull.", "Lower smoothly to an extended-arm reach while retaining the brace. Rest the load before changing sides."],
+    context: "This is the perpendicular Meadows setup, distinct from a single-arm landmine row performed alongside the bar. The outward elbow path changes the emphasis of the row; it remains a bent-elbow rowing task. Sleeve thickness and plate clearance can limit grip and travel.",
+    armPath: "The working elbow travels outward from the torso; the sleeve approaches the side of the ribcage.",
+    resistanceDirection: "Gravity loads the free end of a pivoted bar; the hand follows a constrained arc rather than a straight cable line.",
+    references: [refs2.landmine]
+  },
+  {
+    id: "pin_reset_barbell_row",
+    name: "Pin-reset barbell row \u2014 full intended range",
+    focus: "Two-arm hinged rowing with a complete rack-supported reset.",
+    expect: "Adjust the start to your rowing position while keeping the full intended arm travel.",
+    needs: "Barbell and suitable loading \xB7 adjustable rack safeties \xB7 clear bar and standing space",
+    requires: ["barbell_load", "row_safeties", "standing_space"],
+    aliases: ["pin reset row", "pin reset barbell row", "dead stop rack row", "rack reset row"],
+    cue: "Set the pins at your full bottom reach; settle, brace, then row.",
+    setup: "Choose an unsupported hinged trunk angle you can hold. With the arms extended and an overhand grip, set both rack safeties to meet the bar at the bottom of that intended row. Check the setting with an unloaded bar before adding suitable plates and collars. Leave room to row toward the lower torso without striking the rack.",
+    cues: ["Plant the feet and establish the chosen hinge with the bar resting fully on the safeties.", "Brace and row the bar toward the lower torso, keeping the trunk angle steady without leg drive.", "Lower until the bar settles fully on both safeties. Re-establish the brace before each pull; do not bounce the bar off the pins."],
+    context: "The adjustable start can accommodate a less horizontal trunk when a floor-reset Pendlay position is difficult to execute. Set the pins to the full bottom reach of the chosen row; raising them within an unchanged position would shorten the movement. A deliberately shortened partial is a separate variation. The pins support the bar between pulls, not your torso.",
+    armPath: "Both arms begin extended and row toward the lower torso through the intended range.",
+    resistanceDirection: "Gravity acts downward on the bar; rack safeties take its load at each complete reset.",
+    references: [refs2.barbell, refs2.pin]
+  },
+  {
+    id: "gorilla_row",
+    name: "Gorilla row \u2014 opposite bell grounded",
+    focus: "Alternating kettlebell rowing with support from the opposite hand.",
+    expect: "One bell rows while the other stays planted for bracing; each repetition returns to the floor.",
+    needs: "Two stable-base kettlebells \xB7 firm floor \xB7 wide-stance and rowing clearance",
+    requires: ["gorilla_kettlebells", "gorilla_floor"],
+    aliases: ["gorilla row", "alternating gorilla row", "kettlebell gorilla row"],
+    cue: "Press one bell into the floor while rowing the other.",
+    setup: "Place two stable-base kettlebells between your feet on a firm floor. Take a wide stance and hinge with softened knees to reach both handles. The bell height must allow this starting reach while you can hold the intended position. Grasp both handles and keep space for each bell to travel.",
+    cues: ["Press the nonworking bell into the floor to brace through that arm; keep its base planted.", "Row the other bell toward the hip or lower ribs while maintaining the hinge, without a large torso turn to throw it upward.", "Return that bell fully to the floor before switching sides. Keep the opposite bell grounded throughout each pull."],
+    context: "The floor-supported opposite hand is part of this version. If both bells remain lifted, the support and reset have changed. Bell height sets the floor reach, and a bell that tips or slides cannot provide the specified brace. Alternating sides does not determine how another exercise\u2019s repetitions should be counted.",
+    armPath: "One elbow travels back toward the hip; the bell finishes near the hip or lower ribs.",
+    resistanceDirection: "Gravity loads the working bell; the other bell and floor carry the bracing-hand force.",
+    references: [refs2.gorilla, refs2.gorillaSupport]
+  },
+  {
+    id: "renegade_row",
+    name: "Renegade row \u2014 alternating plank rows",
+    focus: "Row one dumbbell while holding a supported plank and resisting rotation.",
+    expect: "The supporting arm and trunk work while the other arm rows.",
+    needs: "Two stable nonrolling dumbbells \xB7 firm nonslip floor \xB7 plank and rowing space",
+    requires: ["renegade_dumbbells", "plank_row_space"],
+    aliases: ["renegade row", "push up position row", "plank dumbbell row"],
+    cue: "Keep the plank steady as one elbow draws back.",
+    setup: "Place two stable, nonrolling dumbbells on a firm nonslip floor. Grip the handles and extend into a plank with the hands beneath the shoulders and the feet spread for support. Check that the dumbbells remain planted when you transfer weight to one hand.",
+    cues: ["Shift enough support to one hand to row the other dumbbell toward the ribs, drawing that elbow back.", "Keep the pelvis and chest facing the floor; avoid a large twist or sag to lift the dumbbell.", "Lower the weight under control until it is firmly supported again before changing arms. This version has no push-up between rows."],
+    context: "The plank, supporting arm and resistance to rotation may limit the exercise before the rowing arm does. Stable dumbbells and a controllable load are essential to this setup. It does not preserve the loading or support demands of a standing or bench-supported row; round rolling dumbbells do not qualify.",
+    armPath: "One elbow draws back beside the torso toward the ribs while the opposite arm supports the plank.",
+    resistanceDirection: "Gravity loads the rowing dumbbell and the supported body; lifting one hand creates an asymmetric support demand.",
+    references: [refs2.renegade]
+  },
+  {
+    id: "kroc_row",
+    name: "Kroc row \u2014 standing hand support, limited body movement",
+    focus: "One-arm dumbbell rowing from a standing, hand-supported stance.",
+    expect: "Limited body movement accompanies the row; the return stays controlled.",
+    needs: "One suitable dumbbell \xB7 immovable hand support \xB7 clear standing and dumbbell space",
+    requires: ["single_dumbbell", "row_hand_support", "standing_space"],
+    aliases: ["kroc row", "standing kroc row"],
+    cue: "Row toward the lower ribs; keep body movement limited.",
+    setup: "Plant both feet in a stable staggered stance. Hinge and brace the nonworking hand on an immovable support, leaving clearance for the dumbbell in the working hand. Keep the shoulders above the hips and begin with the working arm extended.",
+    cues: ["Draw the elbow back and row the dumbbell toward the lower ribs. A small amount of body movement is permitted while maintaining the hand support.", "Keep the action a row: do not turn it into a large leg-and-hip drive or throw the weight upward.", "Lower the dumbbell under control to an extended-arm reach. Set it down before changing sides."],
+    context: "Limited body movement distinguishes this version from a deliberately still-torso row. Clean-like heaving is a separate advanced technique with greater execution demands and is outside these instructions. Use a load that lets you retain the stated support and controlled return; the Kroc name does not prescribe heavy weights, high repetitions or training to failure.",
+    armPath: "One elbow travels back; the dumbbell approaches the lower ribcage.",
+    resistanceDirection: "Gravity acts downward on one dumbbell, with the opposite hand braced on an immovable support.",
+    references: [refs2.kroc]
+  }
+].map((record3) => ({ ...record3, family: "row", review: review4, sourceChecked: "2026-10-13" }));
+var a1Comparisons2 = [
+  {
+    "reviewLabel": "R1-m",
+    "originalId": "two_db_bent_over_row",
+    "originalName": "Two-dumbbell bent-over row",
+    "cardId": "meadows_row",
+    "source": "rows",
+    "similarity": "some",
+    "keeps": "Bent-elbow rowing from a hinged torso.",
+    "changes": "One arm follows a braced, outward path instead of both arms rowing together.",
+    "load": "Distinct from the alongside-the-bar landmine row. Sleeve grip and plate travel must suit the setup.",
+    "check": "Distinct from the alongside-the-bar landmine row. Sleeve grip and plate travel must suit the setup.",
+    "why": "Bent-elbow rowing from a hinged torso.",
+    "detail": "One arm follows an anchored arc with the elbow farther outward, replacing simultaneous independent DB rows; thigh bracing changes torso support and the arm path changes muscular emphasis.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R1-m; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R1-n",
+    "originalId": "two_db_bent_over_row",
+    "originalName": "Two-dumbbell bent-over row",
+    "cardId": "pin_reset_barbell_row",
+    "source": "rows",
+    "similarity": "some",
+    "keeps": "Bilateral hinged rowing.",
+    "changes": "A shared bar and adjustable rack reset replace independent, continuously held weights.",
+    "load": "Set the pins at full bottom reach for your chosen hinge. Pins support the bar between pulls, not your torso.",
+    "check": "Set the pins at full bottom reach for your chosen hinge. Pins support the bar between pulls, not your torso.",
+    "why": "Bilateral hinged rowing.",
+    "detail": "A linked bar replaces independent DBs; the adjustable supported start interrupts continuous loading and creates a fresh start for each pull.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R1-n; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R1-o",
+    "originalId": "two_db_bent_over_row",
+    "originalName": "Two-dumbbell bent-over row",
+    "cardId": "gorilla_row",
+    "source": "rows",
+    "similarity": "some",
+    "keeps": "Rowing while holding a hinge, with separate weights.",
+    "changes": "Arms alternate, with the opposite hand braced on a grounded bell.",
+    "load": "Bell height must permit the starting reach and the grounded bell must stay stable. No automatic bilateral/per-side rep conversion.",
+    "check": "Bell height must permit the starting reach and the grounded bell must stay stable. No automatic bilateral/per-side rep conversion.",
+    "why": "Rowing while holding a hinge, with separate weights.",
+    "detail": "One arm rows at a time, the opposite hand supplies floor-supported bracing, and each bell returns to the floor; this replaces simultaneous unsupported arm work.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R1-o; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R1-p",
+    "originalId": "two_db_bent_over_row",
+    "originalName": "Two-dumbbell bent-over row",
+    "cardId": "renegade_row",
+    "source": "rows",
+    "similarity": "broader",
+    "keeps": "Free-weight rowing with elbow bending.",
+    "changes": "Alternating plank rows add supporting-arm and anti-rotation demands.",
+    "load": "Supporting-arm or plank control can limit the task independently of rowing capacity. No push-up repetition or automatic DB-load transfer is included.",
+    "check": "Supporting-arm or plank control can limit the task independently of rowing capacity. No push-up repetition or automatic DB-load transfer is included.",
+    "why": "Free-weight rowing with elbow bending.",
+    "detail": "A plank replaces the hip hinge, with alternating rowing plus a weight-bearing supporting arm and resistance to trunk rotation.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R1-p; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R2-m",
+    "originalId": "barbell_bent_over_row",
+    "originalName": "Barbell bent-over row \u2014 overhand",
+    "cardId": "meadows_row",
+    "source": "rows",
+    "similarity": "some",
+    "keeps": "Bent-elbow rowing with a hinged torso.",
+    "changes": "One arm follows a braced, outward landmine arc instead of a two-hand free bar.",
+    "load": "Distinct from the alongside-the-bar landmine row. Sleeve grip and plate travel must suit the setup.",
+    "check": "Distinct from the alongside-the-bar landmine row. Sleeve grip and plate travel must suit the setup.",
+    "why": "Bent-elbow rowing with a hinged torso.",
+    "detail": "Thigh-braced unilateral work on an anchored arc replaces bilateral free-bar work; a more outward upper-arm path changes emphasis while retaining the recognizable row.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R2-m; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R2-n",
+    "originalId": "barbell_bent_over_row",
+    "originalName": "Barbell bent-over row \u2014 overhand",
+    "cardId": "pin_reset_barbell_row",
+    "source": "rows",
+    "similarity": "some",
+    "keeps": "Shared-bar bilateral rowing.",
+    "changes": "A full reset on adjustable pins replaces the continuously suspended bar.",
+    "load": "Set the pins at full bottom reach for your chosen hinge. Pins support the bar between pulls, not your torso.",
+    "check": "Set the pins at full bottom reach for your chosen hinge. Pins support the bar between pulls, not your torso.",
+    "why": "Shared-bar bilateral rowing.",
+    "detail": "Adjustable pin height defines the bottom position and a dead start replaces continuous suspended loading, changing the start/re-brace task.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R2-n; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R2-o",
+    "originalId": "barbell_bent_over_row",
+    "originalName": "Barbell bent-over row \u2014 overhand",
+    "cardId": "gorilla_row",
+    "source": "rows",
+    "similarity": "some",
+    "keeps": "Rowing from a held hinge.",
+    "changes": "Separate bells alternate, with floor support through the opposite hand.",
+    "load": "Bell height must permit the starting reach and the grounded bell must stay stable. No automatic bilateral/per-side rep conversion.",
+    "check": "Bell height must permit the starting reach and the grounded bell must stay stable. No automatic bilateral/per-side rep conversion.",
+    "why": "Rowing from a held hinge.",
+    "detail": "Alternating sides replace shared-bar bilateral work; floor resets and the grounded opposite hand change support and loading continuity.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R2-o; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R2-p",
+    "originalId": "barbell_bent_over_row",
+    "originalName": "Barbell bent-over row \u2014 overhand",
+    "cardId": "renegade_row",
+    "source": "rows",
+    "similarity": "broader",
+    "keeps": "Bent-elbow rowing against external load.",
+    "changes": "A plank replaces the standing hinge; each arm rows separately.",
+    "load": "Supporting-arm or plank control can limit the task independently of rowing capacity. No push-up repetition or automatic DB-load transfer is included.",
+    "check": "Supporting-arm or plank control can limit the task independently of rowing capacity. No push-up repetition or automatic DB-load transfer is included.",
+    "why": "Bent-elbow rowing against external load.",
+    "detail": "The bilateral hinged row becomes alternating rows in a plank; the supporting arm and trunk must manage bodyweight and turning forces.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R2-p; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R4-k",
+    "originalId": "bench_single_arm_db_row",
+    "originalName": "Single-arm dumbbell row \u2014 hand-and-knee bench support",
+    "cardId": "meadows_row",
+    "source": "rows",
+    "similarity": "some",
+    "keeps": "Unilateral bent-elbow rowing with a brace.",
+    "changes": "Thigh bracing replaces bench support; the outward elbow path changes emphasis.",
+    "load": "Distinct from the alongside-the-bar landmine row. Sleeve grip and plate travel must suit the setup.",
+    "check": "Distinct from the alongside-the-bar landmine row. Sleeve grip and plate travel must suit the setup.",
+    "why": "Unilateral bent-elbow rowing with a brace.",
+    "detail": "Thigh bracing replaces hand/knee bench support; sleeve grip, anchored arc and a more outward upper-arm path change handling and emphasis.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R4-k; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R4-l",
+    "originalId": "bench_single_arm_db_row",
+    "originalName": "Single-arm dumbbell row \u2014 hand-and-knee bench support",
+    "cardId": "kroc_row",
+    "source": "rows",
+    "similarity": "some",
+    "keeps": "Supported unilateral DB rowing.",
+    "changes": "Both feet stay grounded and limited body movement replaces the still-torso bench setup.",
+    "load": "Keep body movement limited and the return controlled. The name does not prescribe heavier weights or more repetitions.",
+    "check": "Keep body movement limited and the return controlled. The name does not prescribe heavier weights or more repetitions.",
+    "why": "Supported unilateral DB rowing.",
+    "detail": "Grounded feet replace knee support and the named execution permits some body movement rather than requiring a deliberately still torso.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R4-l; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R4-m",
+    "originalId": "bench_single_arm_db_row",
+    "originalName": "Single-arm dumbbell row \u2014 hand-and-knee bench support",
+    "cardId": "gorilla_row",
+    "source": "rows",
+    "similarity": "some",
+    "keeps": "One arm rows while the other supplies support.",
+    "changes": "The opposite bell supplies a floor-level brace in place of bench hand-and-knee support.",
+    "load": "Bell height must permit the starting reach and the grounded bell must stay stable. No automatic bilateral/per-side rep conversion.",
+    "check": "Bell height must permit the starting reach and the grounded bell must stay stable. No automatic bilateral/per-side rep conversion.",
+    "why": "One arm rows while the other supplies support.",
+    "detail": "Floor-level bell support replaces the bench hand/knee arrangement; both feet hold the hinged base and alternating floor resets change the work sequence.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R4-m; full A1 approval, October 13, 2026"
+  },
+  {
+    "reviewLabel": "R4-n",
+    "originalId": "bench_single_arm_db_row",
+    "originalName": "Single-arm dumbbell row \u2014 hand-and-knee bench support",
+    "cardId": "renegade_row",
+    "source": "rows",
+    "similarity": "broader",
+    "keeps": "Unilateral DB rowing with opposite-arm support.",
+    "changes": "Plank support replaces the bench; trunk and supporting-arm effort may limit rowing.",
+    "load": "Supporting-arm or plank control can limit the task independently of rowing capacity. No push-up repetition or automatic DB-load transfer is included.",
+    "check": "Supporting-arm or plank control can limit the task independently of rowing capacity. No push-up repetition or automatic DB-load transfer is included.",
+    "why": "Unilateral DB rowing with opposite-arm support.",
+    "detail": "A plank replaces bench hand/knee support; bodyweight-bearing through the other arm and resisting trunk rotation become substantial parts of the task.",
+    "basis": "PROJECT_B_MUSCLE_ENDURANCE_BATCH_A_REVIEW.md R4-n; full A1 approval, October 13, 2026"
+  }
+].map((edge) => ({ ...edge, review: review4 }));
+
+// ../gym-swap-site/dist/prototype/a1-comparisons.mjs?v=2.8.2
+var review5 = { batch: "a1-completion-2026-10-13", basis: "Michael approved all 62 A1 comparisons and six execution variants." };
 var approved = [
   {
     "reviewLabel": "R1-a",
@@ -9332,10 +10741,10 @@ var approved = [
     "basis": "Michael-approved A1 review R4-n; October 13, 2026"
   }
 ];
-var a1AllComparisons = approved.map((edge) => ({ ...edge, ...a1Comparisons.find((prior) => prior.reviewLabel === edge.reviewLabel), source: edge.source, review: review4 }));
+var a1AllComparisons = approved.map((edge) => ({ ...edge, ...a1Comparisons2.find((prior) => prior.reviewLabel === edge.reviewLabel), source: edge.source, review: review5 }));
 
-// ../gym-swap-site/dist/prototype/content.mjs?v=2.8.0
-var review5 = { batch: "content-expansion-2026-10-08", basis: "Michael approved the scope and coaching distinctions; Codex drafted and source-checked the implementation wording." };
+// ../gym-swap-site/dist/prototype/content.mjs?v=2.8.2
+var review6 = { batch: "content-expansion-2026-10-08", basis: "Michael approved the scope and coaching distinctions; Codex drafted and source-checked the implementation wording." };
 var baseContent = [
   {
     id: "goblet_squat",
@@ -9421,7 +10830,7 @@ var baseContent = [
     context: "This is flexibility practice. The bent-knee version has a different setup and is not included in this entry. It is not a calf-raise replacement or a treatment for ankle symptoms.",
     references: [{ label: "NHS: Flexibility exercises \u2014 calf stretch", url: "https://www.nhs.uk/live-well/exercise/flexibility-exercises/", scope: "Wall-supported, rear-knee-straight calf stretch; no schedule or treatment claim is adopted." }]
   }
-].map((record3) => ({ ...record3, review: review5, sourceChecked: "2026-10-08" }));
+].map((record3) => ({ ...record3, review: review6, sourceChecked: "2026-10-08" }));
 var content = [...baseContent, ...day1Content.map(applyB4Aliases), ...a1Content, ...a1MoreRows, ...a1Pulls, ...a2Content, ...a3Content, ...a4Content, ...b1Content, ...b2Content, ...b3Content, ...b4Content];
 var baseComparisons = [
   {
@@ -9469,10 +10878,10 @@ var comparisonOriginalId = (id) => id === "other_chest_press" ? "chest_press_mac
 var originalInstructionId = (id) => id === "chest_press_machine" ? "other_chest_press" : id;
 var comparisonFor = (id, originalId) => comparisons.find((record3) => record3.cardId === id && record3.originalId === comparisonOriginalId(originalId));
 
-// ../gym-swap-site/dist/prototype/release.mjs?v=2.8.1
-var BUILD = "2.8.1";
+// ../gym-swap-site/dist/prototype/release.mjs?v=2.8.2
+var BUILD = "2.8.2";
 
-// ../gym-swap-site/dist/prototype/scenario.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/scenario.mjs?v=2.8.2
 var original = DATA.exercises.seated_cable_row;
 var swap = original.options.find((option) => option.id === "incline_db_row");
 var source = DATA.sources[original.source];
@@ -9577,7 +10986,7 @@ var capabilities = {
   dumbbell_rdl: { key: "rdlPair", equipment: "dumbbells", question: "Is this pair a suitable load for your two-dumbbell RDL?", label: "RDL load", yes: "Pair confirmed for this RDL", no: "Different RDL weights needed" }
 };
 
-// ../gym-swap-site/dist/prototype/discovery.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/discovery.mjs?v=2.8.2
 var discoveryCopy = {
   incline_db_row: { focus: "Rowing for your back and rear shoulders.", expect: "Chest supported on an inclined backrest.", needs: "Dumbbells \xB7 bench at about 45\xB0" },
   seated_band_row: { focus: "A seated rowing movement.", expect: "Band resistance changes as it stretches.", needs: "Band \xB7 secure rowing anchor \xB7 sitting space" },
@@ -9631,7 +11040,7 @@ var searchEntries = [
   ...categories.map((item2) => ({ ...item2, key: `category:${item2.id}`, kind: "category", action: "Explore exercises" }))
 ];
 
-// ../gym-swap-site/dist/prototype/card-details.mjs?v=2.8.0
+// ../gym-swap-site/dist/prototype/card-details.mjs?v=2.8.2
 function detailSections(id, { mode, originalId } = {}) {
   const card = cardById(id);
   if (!card) return [];
@@ -9654,7 +11063,7 @@ function detailSections(id, { mode, originalId } = {}) {
   return sections;
 }
 
-// ../gym-swap-site/dist/prototype/library-contract.mjs?v=1
+// ../gym-swap-site/dist/prototype/library-contract.mjs?v=2.8.2
 var CONTRACT_VERSION = 1;
 var REQUEST_MODES = Object.freeze(["inspect", "discover", "compare", "substitute"]);
 var FACT_STATES = Object.freeze(["yes", "no", "unknown"]);
@@ -9759,7 +11168,7 @@ function validateRequirement(value) {
   return copy(value);
 }
 
-// ../gym-swap-site/dist/prototype/library.mjs?v=1
+// ../gym-swap-site/dist/prototype/library.mjs?v=2.8.2
 var canonical = (id) => comparisonOriginalId(canonicalContentId(id));
 var hash = (text2) => {
   let n = 2166136261;
@@ -9871,7 +11280,7 @@ function resolveExercise(input) {
   return matches.length === 1 ? { status: "resolved", id: matches[0], via: "alias" } : { status: matches.length ? "ambiguous" : "unmatched", candidates: [...matches] };
 }
 
-// ../gym-swap-site/dist/prototype/requirements.mjs?v=1
+// ../gym-swap-site/dist/prototype/requirements.mjs?v=2.8.2
 function evaluateRequirements(expression, visit, { allowedEquipmentTypes = null } = {}) {
   const requirement = validateRequirement(expression), context = validateVisitContext(visit);
   if (allowedEquipmentTypes !== null && (!Array.isArray(allowedEquipmentTypes) || Array.from(allowedEquipmentTypes).some((x) => typeof x !== "string"))) throw new TypeError("Invalid equipment boundary");
@@ -11431,7 +12840,7 @@ function validateVisitContext2(value) {
   return copy2(value);
 }
 
-// ../gym-swap-site/pilot/evidence.mjs
+// ../gym-swap-site/pilot/evidence.mjs?v=2.8.2
 function validatePilotEvidence(value) {
   if (!value || value.schemaVersion !== 1) throw new TypeError("Invalid pilot evidence version");
   const index = (list, label) => {
@@ -11444,10 +12853,10 @@ function validatePilotEvidence(value) {
     return map;
   };
   const sources = index(value.sources, "sources"), claims = index(value.claims, "claims"), profiles = index(value.profiles, "profiles");
-  const refs2 = (ids3, map) => Array.isArray(ids3) && ids3.length && Array.from(ids3).every((id) => typeof id === "string" && map.has(id));
-  for (const source2 of sources.values()) if (!source2.title || !["verified-scoped", "verified-local-record"].includes(source2.verificationStatus) || !refs2(source2.supportedClaimIds, claims) || !source2.scope || !Array.isArray(source2.limits) || source2.uri !== null && (!/^https:\/\//.test(source2.uri) || new URL(source2.uri).protocol !== "https:") || source2.review?.exactGeneratedOutputReviewed === true) throw new TypeError(`Unverified pilot source: ${source2.id}`);
-  for (const claim of claims.values()) if (!claim.text || !claim.scope || !refs2(claim.sourceIds, sources) || claim.sourceIds.some((id) => !sources.get(id).supportedClaimIds.includes(claim.id))) throw new TypeError(`Dangling pilot claim: ${claim.id}`);
-  for (const profile of profiles.values()) if (!refs2(profile.claimIds, claims) || profile.verificationStatus !== "verified-local-exact-profile" || profile.claimIds.some((id) => !claims.get(id).scope.exerciseIds?.includes(profile.id))) throw new TypeError(`Unscoped pilot profile: ${profile.id}`);
+  const refs3 = (ids3, map) => Array.isArray(ids3) && ids3.length && Array.from(ids3).every((id) => typeof id === "string" && map.has(id));
+  for (const source2 of sources.values()) if (!source2.title || !["verified-scoped", "verified-local-record"].includes(source2.verificationStatus) || !refs3(source2.supportedClaimIds, claims) || !source2.scope || !Array.isArray(source2.limits) || source2.uri !== null && (!/^https:\/\//.test(source2.uri) || new URL(source2.uri).protocol !== "https:") || source2.review?.exactGeneratedOutputReviewed === true) throw new TypeError(`Unverified pilot source: ${source2.id}`);
+  for (const claim of claims.values()) if (!claim.text || !claim.scope || !refs3(claim.sourceIds, sources) || claim.sourceIds.some((id) => !sources.get(id).supportedClaimIds.includes(claim.id))) throw new TypeError(`Dangling pilot claim: ${claim.id}`);
+  for (const profile of profiles.values()) if (!refs3(profile.claimIds, claims) || profile.verificationStatus !== "verified-local-exact-profile" || profile.claimIds.some((id) => !claims.get(id).scope.exerciseIds?.includes(profile.id))) throw new TypeError(`Unscoped pilot profile: ${profile.id}`);
   for (const rule of value.principles ?? []) if (!claims.has(rule.claimId) || rule.exactRuleOutputIndividuallyReviewed !== false) throw new TypeError("Invalid pilot principle review");
   for (const pair of value.directedComparisons ?? []) if (!profiles.has(pair.baselineId) || !profiles.has(pair.candidateId) || !claims.has(pair.claimId) || claims.get(pair.claimId).scope.baselineId !== pair.baselineId || claims.get(pair.claimId).scope.candidateId !== pair.candidateId) throw new TypeError("Invalid pilot comparison scope");
   return freezeData2(structuredClone(value));
@@ -11740,6 +13149,30 @@ function adaptPilot(visit, notes, changed) {
   return { visit: next, unresolved };
 }
 
+// ../gym-swap-site/pilot/evidence.mjs
+function validatePilotEvidence2(value) {
+  if (!value || value.schemaVersion !== 1) throw new TypeError("Invalid pilot evidence version");
+  const index = (list, label) => {
+    if (!Array.isArray(list) || !list.length || list.length > 200) throw new TypeError(`Invalid ${label}`);
+    const map = /* @__PURE__ */ new Map();
+    for (const record3 of list) {
+      if (!record3 || typeof record3.id !== "string" || !/^[a-z][a-z0-9_:-]+$/.test(record3.id) || map.has(record3.id)) throw new TypeError(`Invalid ${label} identity`);
+      map.set(record3.id, record3);
+    }
+    return map;
+  };
+  const sources = index(value.sources, "sources"), claims = index(value.claims, "claims"), profiles = index(value.profiles, "profiles");
+  const refs3 = (ids3, map) => Array.isArray(ids3) && ids3.length && Array.from(ids3).every((id) => typeof id === "string" && map.has(id));
+  for (const source2 of sources.values()) if (!source2.title || !["verified-scoped", "verified-local-record"].includes(source2.verificationStatus) || !refs3(source2.supportedClaimIds, claims) || !source2.scope || !Array.isArray(source2.limits) || source2.uri !== null && (!/^https:\/\//.test(source2.uri) || new URL(source2.uri).protocol !== "https:") || source2.review?.exactGeneratedOutputReviewed === true) throw new TypeError(`Unverified pilot source: ${source2.id}`);
+  for (const claim of claims.values()) if (!claim.text || !claim.scope || !refs3(claim.sourceIds, sources) || claim.sourceIds.some((id) => !sources.get(id).supportedClaimIds.includes(claim.id))) throw new TypeError(`Dangling pilot claim: ${claim.id}`);
+  for (const profile of profiles.values()) if (!refs3(profile.claimIds, claims) || profile.verificationStatus !== "verified-local-exact-profile" || profile.claimIds.some((id) => !claims.get(id).scope.exerciseIds?.includes(profile.id))) throw new TypeError(`Unscoped pilot profile: ${profile.id}`);
+  for (const rule of value.principles ?? []) if (!claims.has(rule.claimId) || rule.exactRuleOutputIndividuallyReviewed !== false) throw new TypeError("Invalid pilot principle review");
+  for (const pair of value.directedComparisons ?? []) if (!profiles.has(pair.baselineId) || !profiles.has(pair.candidateId) || !claims.has(pair.claimId) || claims.get(pair.claimId).scope.baselineId !== pair.baselineId || claims.get(pair.claimId).scope.candidateId !== pair.candidateId) throw new TypeError("Invalid pilot comparison scope");
+  return freezeData2(structuredClone(value));
+}
+var pilotEvidence2 = validatePilotEvidence2(source_review_default);
+var sourcesForClaims2 = (ids3) => [...new Set(ids3.flatMap((id) => pilotEvidence2.claims.find((claim) => claim.id === id)?.sourceIds ?? []))];
+
 // ../gym-swap-site/dist/prototype/workout.mjs
 var MAX_TEXT = 24e3;
 var MAX_ENTRIES = 120;
@@ -11780,7 +13213,7 @@ function fingerprint(value) {
   for (const char of JSON.stringify(value)) hash2 = BigInt.asUintN(64, (hash2 ^ BigInt(char.codePointAt(0))) * 1099511628211n);
   return `p_${hash2.toString(16).padStart(16, "0")}`;
 }
-var dependencies = (a, b) => fingerprint([ROW_PILOT_REVISION, rowProfiles[a], rowProfiles[b], rowRules, pilotEvidence]);
+var dependencies = (a, b) => fingerprint([ROW_PILOT_REVISION, rowProfiles[a], rowProfiles[b], rowRules, pilotEvidence2]);
 var workoutPolicy = {
   supports: (id) => Object.hasOwn(rowProfiles, id),
   candidateMatches(label) {
@@ -11924,7 +13357,7 @@ function mountRowPilot({ workout, onExisting, onClearVisit, onVisitChange }) {
   function card(decision) {
     const profile = rowProfiles[decision.exerciseId];
     if (!profile) return `<p class="pilot-warning">This candidate is outside the six-row pilot${decision.similarity === "poor" ? " and does not preserve the rowing task" : ""}.</p>`;
-    const c = decision.comparison, sources = sourcesForClaims(decision.essentialClaimIds).map((id) => pilotEvidence.sources.find((source2) => source2.id === id));
+    const c = decision.comparison, sources = sourcesForClaims2(decision.essentialClaimIds).map((id) => pilotEvidence2.sources.find((source2) => source2.id === id));
     const reasons = [...new Set(decision.reasonIds.map(describeReason))];
     const instructions = profile.instructions;
     return `<article class="pilot-card" data-pilot-card="${profile.id}"><h2 tabindex="-1">${esc(profile.name)}</h2><p class="pilot-status">${esc(labels[decision.eligibility])}${c ? ` \xB7 ${esc(tiers[c.similarity] ?? "Comparison incomplete")}` : ""}</p>

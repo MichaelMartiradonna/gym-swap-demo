@@ -1,4 +1,4 @@
-import {day1Content} from './day1-content.mjs?v=2.8.0';
+import {day1Content} from './day1-content.mjs?v=2.8.2';
 
 export const b4Review = {
   batch:'b4-approved-2026-10-13',

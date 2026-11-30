@@ -1,4 +1,4 @@
-import {day1Content} from './day1-content.mjs?v=2.8.0';
+import {day1Content} from './day1-content.mjs?v=2.8.2';
 
 // Approved B3: one shared standing-start variation, distinct from the floor deadlift.
 export const b3Review = {

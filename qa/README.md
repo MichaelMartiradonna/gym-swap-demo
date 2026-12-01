@@ -2,6 +2,8 @@
 
 Manual test plan, desktop and phone execution log, and reproducible bug reports for the live **Gym Swap** web app (`https://gymswap.seeform.ai`, Build `2.8.1`). This manual QA pass complements the 357 automated unit and integration tests in Gym Swap's private 2.8.1 source suite by verifying end-to-end user flows, responsive phone layout, browser storage persistence, and accessibility in a real browser.
 
+**Status:** all 7 bugs found here are fixed in Build 2.8.2 (see [status](bug-reports.md#status)). Each has a Playwright regression test that fails on 2.8.1 and passes on 2.8.2 ([end-to-end suite](../e2e/README.md)).
+
 ## Summary of Findings (Build 2.8.1)
 
 | Metric | Result |
